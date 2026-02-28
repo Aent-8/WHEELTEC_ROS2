@@ -1,0 +1,438 @@
+[
+    {
+        "type": "text",
+        "text": "ROS2 orb_slam2ros 视觉建图功能使用",
+        "text_level": 1,
+        "bbox": [
+            146,
+            87,
+            794,
+            118
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "1. 功能介绍",
+        "text_level": 1,
+        "bbox": [
+            147,
+            143,
+            347,
+            173
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "本文档主要用于介绍orb_slam2_ros功能使用方式，该功能可以实现纯视觉的3D稠密点云建图、3D稀疏点云建图以及使用octomap将3D稠密点云转换为2D栅格地图。",
+        "bbox": [
+            144,
+            200,
+            848,
+            273
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "在使用该功能之前需要注意，每个相机的内参矩阵并不一定完全相同，为了更好的建图效果，大家在使用相机之前需要做一次相机内参的标定。",
+        "bbox": [
+            144,
+            284,
+            847,
+            330
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "在进行源码移植编译过程中需要注意的是编译此功能包过程中需要的运行内存大约在13G左右，需要大家在编译之前增加交换空间来完成编译。",
+        "bbox": [
+            144,
+            340,
+            833,
+            385
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "关于适配orb_slam2_ros功能，我们目前只适配了RGBD相机的稠密点云建图，其他单目、或者双目相机可以自己尝试适配使用。",
+        "bbox": [
+            144,
+            395,
+            847,
+            441
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "2. orb_slam2_ros 的使用",
+        "text_level": 1,
+        "bbox": [
+            144,
+            478,
+            552,
+            508
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "① 运行orb_slam2ros功能",
+        "bbox": [
+            174,
+            529,
+            438,
+            548
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ssh 登录到小车终端，运行 orb_slam2_ros 中的启动文件，并启动小车的底层节点以及键盘控制节点：",
+        "bbox": [
+            144,
+            558,
+            848,
+            602
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "code",
+        "sub_type": "code",
+        "code_caption": [],
+        "code_body": "ros2 launch orb_slam2_ros orb_slam2_Astra_rgbd_launch.py  \nros2 run wheeltec_robot_keyboard wheeltec_keyboard",
+        "guess_lang": "txt",
+        "bbox": [
+            179,
+            609,
+            684,
+            645
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "在虚拟机终端中运行 rviz2 可以订阅相关话题查看可视化数据，或者直接打开配置好的 rviz 配置文件进行查看：",
+        "bbox": [
+            144,
+            651,
+            847,
+            696
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "code",
+        "sub_type": "code",
+        "code_caption": [],
+        "code_body": "rviz2",
+        "guess_lang": "txt",
+        "bbox": [
+            181,
+            703,
+            231,
+            715
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "rviz2配置文件路径：orb_slam2_ros-ros2/orb_config.rviz",
+        "bbox": [
+            184,
+            725,
+            673,
+            744
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "注意：在 rviz 图传过程中，对主控的 CPU 负担比较重，如果希望有一个好的建图效果，可以在小车跑完一圈后再开启 rviz 查看效果。",
+        "bbox": [
+            144,
+            753,
+            847,
+            799
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "注意：纯视觉建图在建图过程中，为了保证建图效果，请确保相机的视角与被扫描的物体垂直；并且确保相机与墙体的距离在深度相机扫描的范围之内。",
+        "bbox": [
+            144,
+            808,
+            848,
+            854
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "WHEELTEC INTELLIGENT TECHNOLOGY ",
+        "bbox": [
+            28,
+            14,
+            260,
+            65
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "page_number",
+        "text": "第1页共4页",
+        "bbox": [
+            453,
+            921,
+            571,
+            935
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "image",
+        "img_path": "images/68b308dd2f0ec923eb130ccc82e53d6bc411a11e0cdc76fa34bfac4473711b62.jpg",
+        "image_caption": [
+            "图3-1-1 建图过程中小车运动示意图"
+        ],
+        "image_footnote": [],
+        "bbox": [
+            315,
+            97,
+            727,
+            256
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "② orb_slam2_ros 输出话题及其可视化",
+        "text_level": 1,
+        "bbox": [
+            176,
+            431,
+            532,
+            450
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "table",
+        "img_path": "images/a2124e76a4aefee80c733eea32e3ba3de6c0dcba64e4e2e0085c8f42799b6e45.jpg",
+        "table_caption": [
+            "表 3-1 orb_slam2_ros 输出话题描述"
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>话题名称</td><td>描述</td></tr><tr><td>/RGBD debug_image</td><td>提取orb特征点图像话题</td></tr><tr><td>/RGBD/cloud_points</td><td>输出稠密点云话题</td></tr><tr><td>/RGBD/map_points</td><td>输出稀疏点云话题</td></tr><tr><td>/RGBD/pose</td><td>视觉位姿估计输出话题</td></tr></table>",
+        "bbox": [
+            147,
+            476,
+            845,
+            621
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "table",
+        "img_path": "images/25fc22ae36877d1d89aee2cd934b21b44292fd5f0f0ff9cb62bbd60cc86ee681.jpg",
+        "table_caption": [
+            "表 3-2 octomap 输出话题描述"
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>话题名称</td><td>描述</td></tr><tr><td>/ octomap_point_cloudcenters</td><td>octomap 输出点云话题</td></tr><tr><td>/ occupied_cells.visit_array</td><td>octomap 输出体素模型话题</td></tr><tr><td>/projected_map</td><td>输出二维栅格地图话题</td></tr></table>",
+        "bbox": [
+            149,
+            646,
+            845,
+            763
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "以下是视觉建图效果的展示：",
+        "bbox": [
+            188,
+            794,
+            440,
+            812
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "header",
+        "text": "WHEELTEC INTELLIGENT TECHNOLOGY ",
+        "bbox": [
+            28,
+            14,
+            260,
+            65
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "page_number",
+        "text": "第2页共4页",
+        "bbox": [
+            453,
+            921,
+            571,
+            935
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/d9e6b2c813b9945cd4d88bcd057fc96cb18d47335a01883c3404ea728881fccc.jpg",
+        "image_caption": [
+            "图3-1-2orb_slam2_ros输出稠密点云"
+        ],
+        "image_footnote": [],
+        "bbox": [
+            147,
+            83,
+            848,
+            362
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/a3290577698b0741d67c1528bb67db1f8478869f8e4aa97f9aca48a7ac397b4c.jpg",
+        "image_caption": [
+            "图3-1-3orb_slam2_ros输出稀疏点云"
+        ],
+        "image_footnote": [],
+        "bbox": [
+            147,
+            416,
+            850,
+            696
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "header",
+        "text": "中",
+        "bbox": [
+            28,
+            14,
+            90,
+            64
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "header",
+        "text": "WHEELTEC",
+        "bbox": [
+            99,
+            20,
+            258,
+            38
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "header",
+        "text": "INTELLIGENT TECHNOLOGY",
+        "bbox": [
+            100,
+            40,
+            243,
+            48
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "page_number",
+        "text": "第3页共4页",
+        "bbox": [
+            453,
+            921,
+            571,
+            935
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "image",
+        "img_path": "images/56c06e06b628163160646b004ebf6c174c99eaad1e98055d78291916f2eb3d50.jpg",
+        "image_caption": [
+            "图3-1-4 octomap输出体素点云模型"
+        ],
+        "image_footnote": [],
+        "bbox": [
+            147,
+            83,
+            848,
+            362
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "image",
+        "img_path": "images/5d06e7ad706c20250f397b080c1a1013984536ee0ba15af75508c9aca7bb338b.jpg",
+        "image_caption": [
+            "图3-1-5 octomap输出二维栅格地图"
+        ],
+        "image_footnote": [],
+        "bbox": [
+            147,
+            414,
+            850,
+            696
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "header",
+        "text": "中",
+        "bbox": [
+            28,
+            14,
+            90,
+            64
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "header",
+        "text": "WHEELTEC",
+        "bbox": [
+            99,
+            20,
+            258,
+            38
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "header",
+        "text": "INTELLIGENT TECHNOLOGY",
+        "bbox": [
+            100,
+            40,
+            243,
+            48
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "page_number",
+        "text": "第4页共4页",
+        "bbox": [
+            453,
+            921,
+            571,
+            935
+        ],
+        "page_idx": 3
+    }
+]

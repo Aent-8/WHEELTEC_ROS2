@@ -1,0 +1,637 @@
+[
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.092,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.147,
+                0.089,
+                0.759,
+                0.12
+            ],
+            "angle": 0,
+            "content": "ROS2 gmapping 建图功能使用与讲解"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.148,
+                0.147,
+                0.3,
+                0.171
+            ],
+            "angle": 0,
+            "content": "1.功能简介"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.188,
+                0.841,
+                0.234
+            ],
+            "angle": 0,
+            "content": "Gmapping建图算法是一个基于2D激光雷达使用RBPF算法完成二维栅格地图构建的SLAM算法"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.244,
+                0.846,
+                0.289
+            ],
+            "angle": 0,
+            "content": "优点：可以实时构建室内环境地图，在小场景中计算量少，且地图精度较高，对激光雷达扫描频率要求较低"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.299,
+                0.849,
+                0.346
+            ],
+            "angle": 0,
+            "content": "缺点：随着环境的增大，构建地图所需的内存和计算量就会变得巨大，所以gmapping不适合大场景构图，并且因为严重依赖里程计，不适应不平坦的环境"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.355,
+                0.85,
+                0.428
+            ],
+            "angle": 0,
+            "content": "slamgapping 软件包包含用于 OpenSlam 的 Gmapping 的 ROS 包装器, 它提供了基于激光的 SLAM (同时定位和映射), 作为 slam_gmapping 的 ROS 节点"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.449,
+                0.301,
+                0.473
+            ],
+            "angle": 0,
+            "content": "2.使用方法"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.491,
+                0.818,
+                0.536
+            ],
+            "angle": 0,
+            "content": "在进行 SSH 远程登录后的终端运行 Gmapping 建图功能对应的启动文件（SSH 远程登录操作请查看 ROS2 小车上手操作文档或功能演示视频）"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.541,
+                0.847,
+                0.613
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.395,
+                0.617,
+                0.602,
+                0.632
+            ],
+            "angle": 0,
+            "content": "图1运行gmapping建图功能"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.648,
+                0.618,
+                0.665
+            ],
+            "angle": 0,
+            "content": "在虚拟机终端开启rviz可视化工具查看建图效果"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.184,
+                0.673,
+                0.232,
+                0.686
+            ],
+            "angle": 0,
+            "content": "rviz2"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.199,
+                0.697,
+                0.8,
+                0.739
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.409,
+                0.747,
+                0.587,
+                0.761
+            ],
+            "angle": 0,
+            "content": "图2运行rviz可视化工具"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.778,
+                0.781,
+                0.796
+            ],
+            "angle": 0,
+            "content": "添加 tf、model、scan、map 等，成功运行后 rviz 可视化界面如下图"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第1页共4页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.092,
+                0.066
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.04
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.156,
+                0.087,
+                0.843,
+                0.472
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.437,
+                0.476,
+                0.56,
+                0.49
+            ],
+            "angle": 0,
+            "content": "图3rviz显示效果"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.507,
+                0.818,
+                0.525
+            ],
+            "angle": 0,
+            "content": "可以使用键盘控制/蓝牙控制/航模控制/USB 手柄控制小车运动完成建图"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.195,
+                0.535,
+                0.705,
+                0.552
+            ],
+            "angle": 0,
+            "content": "（小车的运动控制方式请查看其他相关的ROS2功能视频）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.563,
+                0.848,
+                0.608
+            ],
+            "angle": 0,
+            "content": "如果 rviz 没有显示模型，需要检查 RobotModel 中的 Description 有没有选中话题，话题为/robot_description。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.359,
+                0.615,
+                0.637,
+                0.774
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.796,
+                0.301,
+                0.819
+            ],
+            "angle": 0,
+            "content": "3.注意事项"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.837,
+                0.848,
+                0.882
+            ],
+            "angle": 0,
+            "content": "建图后如想用所建地图进行导航，需要进行保存地图操作，同样需要在进行 SSH 后的终端运行对应命令行"
+        },
+        {
+            "type": "code",
+            "bbox": [
+                0.182,
+                0.89,
+                0.577,
+                0.905
+            ],
+            "angle": 0,
+            "content": "ros2 launch wheeltec_nav2 save_map. launch.py"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第2页共4页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.091,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.151,
+                0.086,
+                0.849,
+                0.121
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.394,
+                0.125,
+                0.602,
+                0.138
+            ],
+            "angle": 0,
+            "content": "图4运行保存地图文件命令行"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.155,
+                0.85,
+                0.2
+            ],
+            "angle": 0,
+            "content": "成功保存地图后，终端会有对应的提示信息，提示我们地图文件已经保存到对应的路径下"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.213,
+                0.871,
+                0.364
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.394,
+                0.375,
+                0.602,
+                0.388
+            ],
+            "angle": 0,
+            "content": "图5 保存地图成功的终端显示"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.406,
+                0.841,
+                0.451
+            ],
+            "angle": 0,
+            "content": "此时可以在~/wheeltec_ros2/src/wheeltec_robot_nav2/map 目录下看到地图文件 WHEELTEC.pgm 和 WHEELTEC.yaml，双击可查看地图图像。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.461,
+                0.849,
+                0.534
+            ],
+            "angle": 0,
+            "content": "Map Server 是用于处理堆栈的地图加载请求并托管地图主题的服务器，同时它也是一个地图保存服务器，根据服务请求保存地图。存在一个类似于 ROS 1 的地图保护程序 CLI，用于单个地图保存。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.544,
+                0.595,
+                0.56
+            ],
+            "angle": 0,
+            "content": "若想指定地图保存路径，也可以使用以下指令"
+        },
+        {
+            "type": "code",
+            "bbox": [
+                0.182,
+                0.569,
+                0.735,
+                0.584
+            ],
+            "angle": 0,
+            "content": "ros2 run nav2_map_server map savercli -f <map_dir>/<map_name>"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.601,
+                0.301,
+                0.626
+            ],
+            "angle": 0,
+            "content": "4.功能讲解"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.145,
+                0.642,
+                0.85,
+                0.799
+            ],
+            "angle": 0,
+            "content": "Gmapping 建图功能的启动，包括启动底盘与雷达等硬件配件与启动 gmapping 建图相关节点，gmapping 建图相关节点位于工作空间中 wheeltec_robot_slam 下的 slam_gmapping 功能包中，其中的 slam_gmapping.cpp 为主要节点所在文件，该节点订阅雷达扫描话题，通过回调函数进行数据处理，涉及几个数据处理的子函数，最终将雷达扫描结果转化为地图信息，输出对应的栅格地图并发布地图话题"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第3页共4页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.092,
+                0.066
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.26,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.168,
+                0.101,
+                0.833,
+                0.35
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.4,
+                0.365,
+                0.598,
+                0.38
+            ],
+            "angle": 0,
+            "content": "图6 gmapping建图算法详解"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.389,
+                0.88,
+                0.576
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.358,
+                0.579,
+                0.64,
+                0.594
+            ],
+            "angle": 0,
+            "content": "图7 gmapping建图功能对应的rqt_graph"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.148,
+                0.606,
+                0.85,
+                0.823
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.377,
+                0.829,
+                0.62,
+                0.843
+            ],
+            "angle": 0,
+            "content": "图8 gmapping建图功能对应的tf图"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第4页共4页"
+        }
+    ]
+]

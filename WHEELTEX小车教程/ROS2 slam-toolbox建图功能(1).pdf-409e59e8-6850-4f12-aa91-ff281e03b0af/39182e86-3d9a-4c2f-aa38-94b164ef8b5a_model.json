@@ -1,0 +1,784 @@
+[
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.091,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.147,
+                0.089,
+                0.804,
+                0.119
+            ],
+            "angle": 0,
+            "content": "ROS2 slam-toolbox 建图功能使用与讲解"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.148,
+                0.147,
+                0.3,
+                0.171
+            ],
+            "angle": 0,
+            "content": "1.功能简介"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.145,
+                0.188,
+                0.85,
+                0.318
+            ],
+            "angle": 0,
+            "content": "slam toolbox 是 2D SLAM 构建的一组工具和功能，该软件包将允许用户完全序列化要重新加载的 SLAM 映射的数据和姿态图，以继续映射，本地化，合并或进行其他操作。这个建图算法支持构建大地图。（该软件包已在 5 倍以上实时高达约 30,000 平方英尺和 3 倍实时高达约 60,000 平方英尺的地图构建方面进行了基准测试。使用的最大面积是 200,000 平方英尺。）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.327,
+                0.742,
+                0.346
+            ],
+            "angle": 0,
+            "content": "关于slam-toolbox算法的更多详细介绍可以在github上查找到。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.356,
+                0.878,
+                0.564
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.588,
+                0.301,
+                0.613
+            ],
+            "angle": 0,
+            "content": "2. 使用方法"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.629,
+                0.763,
+                0.647
+            ],
+            "angle": 0,
+            "content": "在进行 SSH 远程登录后的终端运行雷达跟随功能对应的启动文件"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.196,
+                0.658,
+                0.807,
+                0.674
+            ],
+            "angle": 0,
+            "content": "(SSH 远程登录操作请查看 ROS2 小车上手操作文档或功能演示视频)"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.679,
+                0.849,
+                0.734
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.395,
+                0.738,
+                0.602,
+                0.753
+            ],
+            "angle": 0,
+            "content": "图1运行gmapping建图功能"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.769,
+                0.616,
+                0.785
+            ],
+            "angle": 0,
+            "content": "在虚拟机终端开启rviz可视化工具查看建图效果"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.184,
+                0.794,
+                0.232,
+                0.807
+            ],
+            "angle": 0,
+            "content": "rviz2"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.199,
+                0.817,
+                0.8,
+                0.859
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.409,
+                0.867,
+                0.587,
+                0.881
+            ],
+            "angle": 0,
+            "content": "图2运行rviz可视化工具"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.573,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第1页共6页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.091,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.09,
+                0.782,
+                0.109
+            ],
+            "angle": 0,
+            "content": "添加tf、model、scan、map等，成功运行后rviz可视化界面如下图"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.182,
+                0.114,
+                0.818,
+                0.445
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.435,
+                0.449,
+                0.56,
+                0.463
+            ],
+            "angle": 0,
+            "content": "图3rviz显示效果"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.479,
+                0.818,
+                0.525
+            ],
+            "angle": 0,
+            "content": "可以使用键盘控制/蓝牙控制/航模控制/USB 手柄控制小车运动完成建图（小车的运动控制方式请查看其他相关的 ROS2 功能视频）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.535,
+                0.848,
+                0.581
+            ],
+            "angle": 0,
+            "content": "如果 rviz 没有显示模型，需要检查 RobotModel 中的 Description 有没有选中话题，话题为/robot_description。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.359,
+                0.587,
+                0.637,
+                0.748
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.768,
+                0.301,
+                0.792
+            ],
+            "angle": 0,
+            "content": "3.注意事项"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.809,
+                0.847,
+                0.856
+            ],
+            "angle": 0,
+            "content": "使用 slam toolbox 建图时，系统可以调用 slam toolbox 功能包中的 rviz2 插件，实现在 rviz2 中即时保存地图。注意：只针对 slam toolbox 建图算法"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.145,
+                0.865,
+                0.843,
+                0.91
+            ],
+            "angle": 0,
+            "content": "在 rviz 可视化界面中进行操作，点击左上角的 Panels 添加面板，点击 Add New Panel 选项。"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.454,
+                0.922,
+                0.573,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第2页共6页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.091,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.34,
+                0.09,
+                0.7,
+                0.266
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.448,
+                0.273,
+                0.548,
+                0.286
+            ],
+            "angle": 0,
+            "content": "图4添加面板"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.304,
+                0.724,
+                0.322
+            ],
+            "angle": 0,
+            "content": "在弹窗中选择slam_toolbox一栏下的SlamToolboxPlugin插件"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.273,
+                0.333,
+                0.764,
+                0.632
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.378,
+                0.643,
+                0.616,
+                0.658
+            ],
+            "angle": 0,
+            "content": "图5选择SlamToolboxPlugin插件"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.187,
+                0.674,
+                0.639,
+                0.691
+            ],
+            "angle": 0,
+            "content": "点击ok，在rviz2中出现新的面板，界面如图所示："
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第3页共6页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.091,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.26,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.257,
+                0.086,
+                0.782,
+                0.362
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.41,
+                0.366,
+                0.585,
+                0.379
+            ],
+            "angle": 0,
+            "content": "图6点击SaveMap保存"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.396,
+                0.845,
+                0.441
+            ],
+            "angle": 0,
+            "content": "点击 Save Map 即可保存 slam_toolbox 建图，运行 slam_toolbox 建图的终端提示如下："
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.239,
+                0.452,
+                0.801,
+                0.737
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.402,
+                0.745,
+                0.595,
+                0.759
+            ],
+            "angle": 0,
+            "content": "图7终端保存地图成功提示"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.187,
+                0.776,
+                0.703,
+                0.793
+            ],
+            "angle": 0,
+            "content": "地图保存在运行 slam_toolbox 建图算法的终端所在目录中。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.254,
+                0.797,
+                0.784,
+                0.892
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.295,
+                0.894,
+                0.701,
+                0.907
+            ],
+            "angle": 0,
+            "content": "图8 地图文件会保存在slam-toolbox功能运行终端的路径下"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.923,
+                0.571,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第4页共6页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.091,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.091,
+                0.3,
+                0.116
+            ],
+            "angle": 0,
+            "content": "4.功能讲解"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.145,
+                0.133,
+                0.848,
+                0.263
+            ],
+            "angle": 0,
+            "content": "slam-toolbox 建图功能的启动，包括启动底盘与雷达等硬件配件与启动 slam-toolbox 建图相关节点，在 slam-toolbox 建图算法中，地图的生成方式如下图描述所示，通过生成 ROS 节点订阅雷达和 imu 话题，回调函数调用算法进行处理，并对处理后的数据进行匹配后更新地图，最终发布地图话题。由于 slam-toolbox 算法较为庞大，可以到 github 上查看更加详细的讲解"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.277,
+                0.849,
+                0.515
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.389,
+                0.528,
+                0.607,
+                0.542
+            ],
+            "angle": 0,
+            "content": "图9 slam-toolbox建图算法详解"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.148,
+                0.561,
+                0.886,
+                0.77
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.343,
+                0.778,
+                0.655,
+                0.794
+            ],
+            "angle": 0,
+            "content": "图10slam-toolbox建图功能对应的rqt_graph"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第5页共6页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.014,
+                0.093,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.26,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.552,
+                0.093,
+                0.663,
+                0.099
+            ],
+            "angle": 0,
+            "content": "Recorded at time: 1720518303.735825"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.189,
+                0.088,
+                0.891,
+                0.304
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.363,
+                0.31,
+                0.634,
+                0.324
+            ],
+            "angle": 0,
+            "content": "图11slam-toolbox建图功能对应的tf图"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.456,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第6页共6页"
+        }
+    ]
+]

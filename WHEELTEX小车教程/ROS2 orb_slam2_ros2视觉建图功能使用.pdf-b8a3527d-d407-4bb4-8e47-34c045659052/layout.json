@@ -1,0 +1,1583 @@
+{
+    "pdf_info": [
+        {
+            "para_blocks": [
+                {
+                    "bbox": [
+                        87,
+                        74,
+                        473,
+                        100
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                87,
+                                74,
+                                473,
+                                100
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        87,
+                                        74,
+                                        473,
+                                        100
+                                    ],
+                                    "type": "text",
+                                    "content": "ROS2 orb_slam2ros 视觉建图功能使用"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "bbox": [
+                        88,
+                        121,
+                        207,
+                        146
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                88,
+                                121,
+                                207,
+                                146
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        121,
+                                        207,
+                                        146
+                                    ],
+                                    "type": "text",
+                                    "content": "1. 功能介绍"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "bbox": [
+                        86,
+                        169,
+                        505,
+                        230
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                169,
+                                505,
+                                230
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        169,
+                                        505,
+                                        230
+                                    ],
+                                    "type": "text",
+                                    "content": "本文档主要用于介绍orb_slam2_ros功能使用方式，该功能可以实现纯视觉的3D稠密点云建图、3D稀疏点云建图以及使用octomap将3D稠密点云转换为2D栅格地图。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "bbox": [
+                        86,
+                        239,
+                        504,
+                        278
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                239,
+                                504,
+                                278
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        239,
+                                        504,
+                                        278
+                                    ],
+                                    "type": "text",
+                                    "content": "在使用该功能之前需要注意，每个相机的内参矩阵并不一定完全相同，为了更好的建图效果，大家在使用相机之前需要做一次相机内参的标定。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4
+                },
+                {
+                    "bbox": [
+                        86,
+                        286,
+                        496,
+                        324
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                286,
+                                496,
+                                324
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        286,
+                                        496,
+                                        324
+                                    ],
+                                    "type": "text",
+                                    "content": "在进行源码移植编译过程中需要注意的是编译此功能包过程中需要的运行内存大约在13G左右，需要大家在编译之前增加交换空间来完成编译。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "bbox": [
+                        86,
+                        333,
+                        504,
+                        371
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                333,
+                                504,
+                                371
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        333,
+                                        504,
+                                        371
+                                    ],
+                                    "type": "text",
+                                    "content": "关于适配orb_slam2_ros功能，我们目前只适配了RGBD相机的稠密点云建图，其他单目、或者双目相机可以自己尝试适配使用。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6
+                },
+                {
+                    "bbox": [
+                        86,
+                        402,
+                        329,
+                        428
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                402,
+                                329,
+                                428
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        402,
+                                        329,
+                                        428
+                                    ],
+                                    "type": "text",
+                                    "content": "2. orb_slam2_ros 的使用"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                },
+                {
+                    "bbox": [
+                        104,
+                        445,
+                        261,
+                        461
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                104,
+                                445,
+                                261,
+                                461
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        104,
+                                        445,
+                                        261,
+                                        461
+                                    ],
+                                    "type": "text",
+                                    "content": "① 运行orb_slam2ros功能"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8
+                },
+                {
+                    "bbox": [
+                        86,
+                        470,
+                        505,
+                        507
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                470,
+                                505,
+                                507
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        470,
+                                        505,
+                                        507
+                                    ],
+                                    "type": "text",
+                                    "content": "ssh 登录到小车终端，运行 orb_slam2_ros 中的启动文件，并启动小车的底层节点以及键盘控制节点："
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                },
+                {
+                    "type": "code",
+                    "bbox": [
+                        107,
+                        513,
+                        407,
+                        543
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                107,
+                                513,
+                                407,
+                                543
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        107,
+                                        513,
+                                        407,
+                                        543
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                107,
+                                                513,
+                                                407,
+                                                543
+                                            ],
+                                            "type": "text",
+                                            "content": "ros2 launch orb_slam2_ros orb_slam2_Astra_rgbd_launch.py  \nros2 run wheeltec_robot_keyboard wheeltec_keyboard"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 10,
+                            "angle": 0,
+                            "type": "code_body"
+                        }
+                    ],
+                    "index": 10,
+                    "sub_type": "code",
+                    "guess_lang": "txt"
+                },
+                {
+                    "bbox": [
+                        86,
+                        548,
+                        504,
+                        586
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                548,
+                                504,
+                                586
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        548,
+                                        504,
+                                        586
+                                    ],
+                                    "type": "text",
+                                    "content": "在虚拟机终端中运行 rviz2 可以订阅相关话题查看可视化数据，或者直接打开配置好的 rviz 配置文件进行查看："
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 11
+                },
+                {
+                    "type": "code",
+                    "bbox": [
+                        108,
+                        592,
+                        138,
+                        602
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                108,
+                                592,
+                                138,
+                                602
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        108,
+                                        592,
+                                        138,
+                                        602
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                108,
+                                                592,
+                                                138,
+                                                602
+                                            ],
+                                            "type": "text",
+                                            "content": "rviz2"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 12,
+                            "angle": 0,
+                            "type": "code_body"
+                        }
+                    ],
+                    "index": 12,
+                    "sub_type": "code",
+                    "guess_lang": "txt"
+                },
+                {
+                    "bbox": [
+                        110,
+                        610,
+                        401,
+                        626
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                110,
+                                610,
+                                401,
+                                626
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        110,
+                                        610,
+                                        401,
+                                        626
+                                    ],
+                                    "type": "text",
+                                    "content": "rviz2配置文件路径：orb_slam2_ros-ros2/orb_config.rviz"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 13
+                },
+                {
+                    "bbox": [
+                        86,
+                        634,
+                        504,
+                        672
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                634,
+                                504,
+                                672
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        634,
+                                        504,
+                                        672
+                                    ],
+                                    "type": "text",
+                                    "content": "注意：在 rviz 图传过程中，对主控的 CPU 负担比较重，如果希望有一个好的建图效果，可以在小车跑完一圈后再开启 rviz 查看效果。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 14
+                },
+                {
+                    "bbox": [
+                        86,
+                        680,
+                        505,
+                        719
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                680,
+                                505,
+                                719
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        680,
+                                        505,
+                                        719
+                                    ],
+                                    "type": "text",
+                                    "content": "注意：纯视觉建图在建图过程中，为了保证建图效果，请确保相机的视角与被扫描的物体垂直；并且确保相机与墙体的距离在深度相机扫描的范围之内。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 15
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        12,
+                        155,
+                        55
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                12,
+                                155,
+                                55
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        12,
+                                        155,
+                                        55
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        270,
+                        775,
+                        340,
+                        787
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                270,
+                                775,
+                                340,
+                                787
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        270,
+                                        775,
+                                        340,
+                                        787
+                                    ],
+                                    "type": "text",
+                                    "content": "第1页共4页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 16
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 0
+        },
+        {
+            "para_blocks": [
+                {
+                    "type": "image",
+                    "bbox": [
+                        188,
+                        82,
+                        433,
+                        216
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                188,
+                                82,
+                                433,
+                                216
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        188,
+                                        82,
+                                        433,
+                                        216
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                188,
+                                                82,
+                                                433,
+                                                216
+                                            ],
+                                            "type": "image",
+                                            "image_path": "68b308dd2f0ec923eb130ccc82e53d6bc411a11e0cdc76fa34bfac4473711b62.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 1,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                220,
+                                244,
+                                372,
+                                257
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        220,
+                                        244,
+                                        372,
+                                        257
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                220,
+                                                244,
+                                                372,
+                                                257
+                                            ],
+                                            "type": "text",
+                                            "content": "图3-1-1 建图过程中小车运动示意图"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "bbox": [
+                        105,
+                        363,
+                        317,
+                        379
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                105,
+                                363,
+                                317,
+                                379
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        105,
+                                        363,
+                                        317,
+                                        379
+                                    ],
+                                    "type": "text",
+                                    "content": "② orb_slam2_ros 输出话题及其可视化"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        88,
+                        401,
+                        503,
+                        523
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                224,
+                                388,
+                                368,
+                                400
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        224,
+                                        388,
+                                        368,
+                                        400
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                224,
+                                                388,
+                                                368,
+                                                400
+                                            ],
+                                            "type": "text",
+                                            "content": "表 3-1 orb_slam2_ros 输出话题描述"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 4,
+                            "angle": 0,
+                            "type": "table_caption"
+                        },
+                        {
+                            "bbox": [
+                                88,
+                                401,
+                                503,
+                                523
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        401,
+                                        503,
+                                        523
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                401,
+                                                503,
+                                                523
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>话题名称</td><td>描述</td></tr><tr><td>/RGBD debug_image</td><td>提取orb特征点图像话题</td></tr><tr><td>/RGBD/cloud_points</td><td>输出稠密点云话题</td></tr><tr><td>/RGBD/map_points</td><td>输出稀疏点云话题</td></tr><tr><td>/RGBD/pose</td><td>视觉位姿估计输出话题</td></tr></table>",
+                                            "image_path": "a2124e76a4aefee80c733eea32e3ba3de6c0dcba64e4e2e0085c8f42799b6e45.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5,
+                            "angle": 0,
+                            "type": "table_body"
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "table",
+                    "bbox": [
+                        89,
+                        544,
+                        503,
+                        642
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                235,
+                                531,
+                                358,
+                                543
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        235,
+                                        531,
+                                        358,
+                                        543
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                235,
+                                                531,
+                                                358,
+                                                543
+                                            ],
+                                            "type": "text",
+                                            "content": "表 3-2 octomap 输出话题描述"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 6,
+                            "angle": 0,
+                            "type": "table_caption"
+                        },
+                        {
+                            "bbox": [
+                                89,
+                                544,
+                                503,
+                                642
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        89,
+                                        544,
+                                        503,
+                                        642
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                89,
+                                                544,
+                                                503,
+                                                642
+                                            ],
+                                            "type": "table",
+                                            "html": "<table><tr><td>话题名称</td><td>描述</td></tr><tr><td>/ octomap_point_cloudcenters</td><td>octomap 输出点云话题</td></tr><tr><td>/ occupied_cells.visit_array</td><td>octomap 输出体素模型话题</td></tr><tr><td>/projected_map</td><td>输出二维栅格地图话题</td></tr></table>",
+                                            "image_path": "25fc22ae36877d1d89aee2cd934b21b44292fd5f0f0ff9cb62bbd60cc86ee681.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 7,
+                            "angle": 0,
+                            "type": "table_body"
+                        }
+                    ],
+                    "index": 7
+                },
+                {
+                    "bbox": [
+                        112,
+                        668,
+                        262,
+                        683
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                112,
+                                668,
+                                262,
+                                683
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        112,
+                                        668,
+                                        262,
+                                        683
+                                    ],
+                                    "type": "text",
+                                    "content": "以下是视觉建图效果的展示："
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        12,
+                        155,
+                        55
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                12,
+                                155,
+                                55
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        12,
+                                        155,
+                                        55
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        270,
+                        775,
+                        340,
+                        787
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                270,
+                                775,
+                                340,
+                                787
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        270,
+                                        775,
+                                        340,
+                                        787
+                                    ],
+                                    "type": "text",
+                                    "content": "第2页共4页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 1
+        },
+        {
+            "para_blocks": [
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        70,
+                        505,
+                        305
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                88,
+                                70,
+                                505,
+                                305
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        70,
+                                        505,
+                                        305
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                70,
+                                                505,
+                                                305
+                                            ],
+                                            "type": "image",
+                                            "image_path": "d9e6b2c813b9945cd4d88bcd057fc96cb18d47335a01883c3404ea728881fccc.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 3,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                216,
+                                307,
+                                376,
+                                319
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        216,
+                                        307,
+                                        376,
+                                        319
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                216,
+                                                307,
+                                                376,
+                                                319
+                                            ],
+                                            "type": "text",
+                                            "content": "图3-1-2orb_slam2_ros输出稠密点云"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 4,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        350,
+                        506,
+                        586
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                88,
+                                350,
+                                506,
+                                586
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        350,
+                                        506,
+                                        586
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                350,
+                                                506,
+                                                586
+                                            ],
+                                            "type": "image",
+                                            "image_path": "a3290577698b0741d67c1528bb67db1f8478869f8e4aa97f9aca48a7ac397b4c.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                215,
+                                587,
+                                376,
+                                600
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        215,
+                                        587,
+                                        376,
+                                        600
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                215,
+                                                587,
+                                                376,
+                                                600
+                                            ],
+                                            "type": "text",
+                                            "content": "图3-1-3orb_slam2_ros输出稀疏点云"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 6,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 5
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        12,
+                        54,
+                        54
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                12,
+                                54,
+                                54
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        12,
+                                        54,
+                                        54
+                                    ],
+                                    "type": "text",
+                                    "content": "中"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        59,
+                        17,
+                        154,
+                        32
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                59,
+                                17,
+                                154,
+                                32
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        59,
+                                        17,
+                                        154,
+                                        32
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "bbox": [
+                        60,
+                        34,
+                        145,
+                        41
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                60,
+                                34,
+                                145,
+                                41
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        60,
+                                        34,
+                                        145,
+                                        41
+                                    ],
+                                    "type": "text",
+                                    "content": "INTELLIGENT TECHNOLOGY"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "bbox": [
+                        270,
+                        775,
+                        340,
+                        787
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                270,
+                                775,
+                                340,
+                                787
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        270,
+                                        775,
+                                        340,
+                                        787
+                                    ],
+                                    "type": "text",
+                                    "content": "第3页共4页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 2
+        },
+        {
+            "para_blocks": [
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        70,
+                        505,
+                        305
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                88,
+                                70,
+                                505,
+                                305
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        70,
+                                        505,
+                                        305
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                70,
+                                                505,
+                                                305
+                                            ],
+                                            "type": "image",
+                                            "image_path": "56c06e06b628163160646b004ebf6c174c99eaad1e98055d78291916f2eb3d50.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 3,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                220,
+                                307,
+                                372,
+                                318
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        220,
+                                        307,
+                                        372,
+                                        318
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                220,
+                                                307,
+                                                372,
+                                                318
+                                            ],
+                                            "type": "text",
+                                            "content": "图3-1-4 octomap输出体素点云模型"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 4,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        349,
+                        506,
+                        586
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                88,
+                                349,
+                                506,
+                                586
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        349,
+                                        506,
+                                        586
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                349,
+                                                506,
+                                                586
+                                            ],
+                                            "type": "image",
+                                            "image_path": "5d06e7ad706c20250f397b080c1a1013984536ee0ba15af75508c9aca7bb338b.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                220,
+                                587,
+                                372,
+                                599
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        220,
+                                        587,
+                                        372,
+                                        599
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                220,
+                                                587,
+                                                372,
+                                                599
+                                            ],
+                                            "type": "text",
+                                            "content": "图3-1-5 octomap输出二维栅格地图"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 6,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 5
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        12,
+                        54,
+                        54
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                12,
+                                54,
+                                54
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        12,
+                                        54,
+                                        54
+                                    ],
+                                    "type": "text",
+                                    "content": "中"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        59,
+                        17,
+                        154,
+                        32
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                59,
+                                17,
+                                154,
+                                32
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        59,
+                                        17,
+                                        154,
+                                        32
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "bbox": [
+                        60,
+                        34,
+                        145,
+                        41
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                60,
+                                34,
+                                145,
+                                41
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        60,
+                                        34,
+                                        145,
+                                        41
+                                    ],
+                                    "type": "text",
+                                    "content": "INTELLIGENT TECHNOLOGY"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "bbox": [
+                        270,
+                        775,
+                        340,
+                        787
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                270,
+                                775,
+                                340,
+                                787
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        270,
+                                        775,
+                                        340,
+                                        787
+                                    ],
+                                    "type": "text",
+                                    "content": "第4页共4页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 3
+        }
+    ],
+    "_backend": "vlm",
+    "_version_name": "2.6.4"
+}

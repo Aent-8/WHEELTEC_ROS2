@@ -1,0 +1,314 @@
+[
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.092,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.089,
+                0.666,
+                0.12
+            ],
+            "angle": 0,
+            "content": "ROS2多点导航功能使用与讲解"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.148,
+                0.147,
+                0.317,
+                0.172
+            ],
+            "angle": 0,
+            "content": "1. 功能简介"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.145,
+                0.188,
+                0.845,
+                0.263
+            ],
+            "angle": 0,
+            "content": "ROS2 当中的多点导航功能，可以通过上位机 RVIZ2 中的【Publish Point】插件，在 Map 中点击对应的位置，然后小车的导航系统会自动按照顺序导航到相应的点并且进行循环。"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.282,
+                0.303,
+                0.307
+            ],
+            "angle": 0,
+            "content": "2.使用方法"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.324,
+                0.785,
+                0.342
+            ],
+            "angle": 0,
+            "content": "在进行 SSH 远程登录后的终端运行 Navigation 导航对应的启动文件"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.197,
+                0.351,
+                0.809,
+                0.37
+            ],
+            "angle": 0,
+            "content": "(SSH 远程登录操作请查看 ROS2 小车上手操作文档或功能演示视频)"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.182,
+                0.376,
+                0.62,
+                0.391
+            ],
+            "angle": 0,
+            "content": "ros2 launch wheeltec_nav2 wheeltec_nav2. launch.py"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.393,
+                0.849,
+                0.466
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.402,
+                0.469,
+                0.596,
+                0.483
+            ],
+            "angle": 0,
+            "content": "图1终端运行命令行示意图"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.5,
+                0.848,
+                0.546
+            ],
+            "angle": 0,
+            "content": "接着，在上位机的终端运行rviz2，并在rviz2的菜单栏中点击【Publish Point】，再点击Map视图中的相应位置来发布导航点。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.184,
+                0.554,
+                0.231,
+                0.565
+            ],
+            "angle": 0,
+            "content": "rviz2"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.242,
+                0.569,
+                0.754,
+                0.807
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.389,
+                0.812,
+                0.608,
+                0.826
+            ],
+            "angle": 0,
+            "content": "图2ROS2多点导航效果示意图"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.842,
+                0.605,
+                0.86
+            ],
+            "angle": 0,
+            "content": "随即小车就会按照我们发布的导航点进行移动。"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.573,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第1页共2页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.263,
+                0.066
+            ],
+            "angle": 0,
+            "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.149,
+                0.091,
+                0.3,
+                0.116
+            ],
+            "angle": 0,
+            "content": "3.注意事项"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.149,
+                0.132,
+                0.834,
+                0.18
+            ],
+            "angle": 0,
+            "content": "如果发布导航点之后小车没有生成路径，需要检查在【Panels】-->【Tool Projecties】-->【Publish Point】组件中的话题名是否为“/clicked_point”。"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.149,
+                0.199,
+                0.3,
+                0.223
+            ],
+            "angle": 0,
+            "content": "4.功能讲解"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.149,
+                0.24,
+                0.85,
+                0.315
+            ],
+            "angle": 0,
+            "content": "多点导航功能涉及源码主要存放于工作空间下【nav2_waypoint_cycle】功能包中，ROS2 多点导航功能作为一个辅助节点可以单独启动或者添加在 launch.py 中使用。在小车环境中，启动节点一般添加在 wheeltec nav2.launch.py 文件中。"
+        },
+        {
+            "type": "code",
+            "bbox": [
+                0.209,
+                0.321,
+                0.53,
+                0.409
+            ],
+            "angle": 0,
+            "content": "```java\n waypoint_cycle = Node(\n    name=' waypoint_cycle',\n    package='nav2 Waypoint_cycle',\n    executable='nav2_Waypoint_cycle',\n)"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.149,
+                0.416,
+                0.851,
+                0.518
+            ],
+            "angle": 0,
+            "content": "ROS2 多点导航功能，主要是通过订阅上位机发布的【/clicked_point】话题，记录点击位置，并将其作为目标点发送到【/goal Pose】话题，小车的导航系统会自动进行导航到点的操作，通过订阅导航状态【/navigate_to Pose/_action/status】并判断是否执行完成，来确定是否继续发送下一个目标点。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.528,
+                0.849,
+                0.829
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.356,
+                0.839,
+                0.643,
+                0.855
+            ],
+            "angle": 0,
+            "content": "图3 ROS2多点导航功能对应的rqt_graph"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.573,
+                0.937
+            ],
+            "angle": 0,
+            "content": "第2页共2页"
+        }
+    ]
+]

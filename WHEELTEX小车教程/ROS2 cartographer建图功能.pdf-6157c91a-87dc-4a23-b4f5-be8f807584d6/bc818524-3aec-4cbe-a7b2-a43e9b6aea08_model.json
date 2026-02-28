@@ -1,0 +1,670 @@
+[
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.092,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.147,
+                0.089,
+                0.812,
+                0.12
+            ],
+            "angle": 0,
+            "content": "ROS2 cartographer 建图功能使用与讲解"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.148,
+                0.147,
+                0.3,
+                0.171
+            ],
+            "angle": 0,
+            "content": "1.功能简介"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.145,
+                0.188,
+                0.848,
+                0.261
+            ],
+            "angle": 0,
+            "content": "Cartographer 是一个跨多个平台和传感器配置提供 2D 和 3D 实时同步定位和映射 (SLAM) 的系统。出厂镜像中已安装好 cartographer 建图算法, 用户自行安装请运行以下指令:"
+        },
+        {
+            "type": "code",
+            "bbox": [
+                0.182,
+                0.269,
+                0.551,
+                0.284
+            ],
+            "angle": 0,
+            "content": "sudo apt install ros-humble-cartographer*"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.291,
+                0.585,
+                0.309
+            ],
+            "angle": 0,
+            "content": "源码仓库：https://github.com/ros2/cartographer_ros"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.147,
+                0.319,
+                0.673,
+                0.337
+            ],
+            "angle": 0,
+            "content": "官方文档：https://google-cartographer.readthedocs.io/en/latest/"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.356,
+                0.301,
+                0.381
+            ],
+            "angle": 0,
+            "content": "2.使用方法"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.398,
+                0.764,
+                0.415
+            ],
+            "angle": 0,
+            "content": "在进行 SSH 远程登录后的终端运行雷达跟随功能对应的启动文件"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.196,
+                0.426,
+                0.807,
+                0.443
+            ],
+            "angle": 0,
+            "content": "(SSH 远程登录操作请查看 ROS2 小车上手操作文档或功能演示视频)"
+        },
+        {
+            "type": "code",
+            "bbox": [
+                0.182,
+                0.451,
+                0.682,
+                0.465
+            ],
+            "angle": 0,
+            "content": "ros2 launch wheeltec_carographer cartographer. launch.py"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.15,
+                0.47,
+                0.848,
+                0.518
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.385,
+                0.525,
+                0.611,
+                0.539
+            ],
+            "angle": 0,
+            "content": "图1运行cartographer建图功能"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.556,
+                0.617,
+                0.573
+            ],
+            "angle": 0,
+            "content": "在虚拟机终端开启rviz可视化工具查看建图效果"
+        },
+        {
+            "type": "code",
+            "bbox": [
+                0.184,
+                0.581,
+                0.232,
+                0.594
+            ],
+            "angle": 0,
+            "content": "rviz2"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.199,
+                0.605,
+                0.8,
+                0.646
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.408,
+                0.655,
+                0.587,
+                0.668
+            ],
+            "angle": 0,
+            "content": "图2运行rviz可视化工具"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.686,
+                0.781,
+                0.703
+            ],
+            "angle": 0,
+            "content": "添加tf、model、scan、map等，成功运行后rviz可视化界面如下图"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第1页共4页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.091,
+                0.066
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.171,
+                0.09,
+                0.826,
+                0.393
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.436,
+                0.403,
+                0.56,
+                0.417
+            ],
+            "angle": 0,
+            "content": "图3rviz显示效果"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.187,
+                0.433,
+                0.818,
+                0.451
+            ],
+            "angle": 0,
+            "content": "可以使用键盘控制/蓝牙控制/航模控制/USB 手柄控制小车运动完成建图"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.195,
+                0.461,
+                0.705,
+                0.478
+            ],
+            "angle": 0,
+            "content": "（小车的运动控制方式请查看其他相关的ROS2功能视频）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.489,
+                0.848,
+                0.534
+            ],
+            "angle": 0,
+            "content": "如果 rviz 没有显示模型，需要检查 RobotModel 中的 Description 有没有选中话题，话题为/robot_description。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.359,
+                0.541,
+                0.637,
+                0.701
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.722,
+                0.3,
+                0.746
+            ],
+            "angle": 0,
+            "content": "3.注意事项"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.763,
+                0.848,
+                0.807
+            ],
+            "angle": 0,
+            "content": "建图后如想用所建地图进行导航，需要进行保存地图操作，同样需要在进行SSH后的终端运行对应命令行"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.813,
+                0.849,
+                0.869
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.394,
+                0.871,
+                0.601,
+                0.885
+            ],
+            "angle": 0,
+            "content": "图4运行保存地图文件命令行"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第2页共4页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.261,
+                0.066
+            ],
+            "angle": 0,
+            "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.09,
+                0.851,
+                0.135
+            ],
+            "angle": 0,
+            "content": "成功保存地图后，终端会有对应的提示信息，提示我们地图文件已经保存到对应的路径下"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.148,
+                0.87,
+                0.299
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.394,
+                0.31,
+                0.602,
+                0.324
+            ],
+            "angle": 0,
+            "content": "图5 保存地图成功的终端显示"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.341,
+                0.844,
+                0.386
+            ],
+            "angle": 0,
+            "content": "此时可以在~/wheeltec_ros2/src/wheeltec_robot_nav2/map 目录下看到地图文件 WHEELTEC.pgm 和 WHEELTEC.yaml，双击可查看地图图像。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.396,
+                0.849,
+                0.469
+            ],
+            "angle": 0,
+            "content": "Map Server 是用于处理堆栈的地图加载请求并托管地图主题的服务器，同时它也是一个地图保存服务器，根据服务请求保存地图。存在一个类似于 ROS 1 的地图保护程序 CLI，用于单个地图保存。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.479,
+                0.595,
+                0.497
+            ],
+            "angle": 0,
+            "content": "若想指定地图保存路径，也可以使用以下指令"
+        },
+        {
+            "type": "code",
+            "bbox": [
+                0.182,
+                0.504,
+                0.735,
+                0.52
+            ],
+            "angle": 0,
+            "content": "ros2 run nav2_map_server map savercli -f <map_dir>/<map_name>"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.537,
+                0.301,
+                0.56
+            ],
+            "angle": 0,
+            "content": "4.功能讲解"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.145,
+                0.578,
+                0.853,
+                0.735
+            ],
+            "angle": 0,
+            "content": "Cartographer 建图功能的启动，包括启动底盘与雷达等硬件配件与启动 cartographer 建图相关节点，cartographer 建图算法总共可以分为两个部分：第一个是 Local SLAM，主要是利用里程计与 IMU 数据做推算，与雷达数据匹配，形成子图；第二个是 Global SLAM，主要是回环检测，后端优化使子图拼凑为完整地图。总体而言，Local SLAM 负责生成较好的子图，而 Global SLAM 用于融合子图输出地图"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.455,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第3页共4页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.014,
+                0.093,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.26,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.168,
+                0.098,
+                0.833,
+                0.263
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.491,
+                0.922,
+                0.572,
+                0.936
+            ],
+            "angle": 0,
+            "content": "页共4页"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.494,
+                0.264,
+                0.539,
+                0.273
+            ],
+            "angle": 0,
+            "content": "回环检测"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.494,
+                0.274,
+                0.707,
+                0.283
+            ],
+            "angle": 0,
+            "content": "后端优化，全部子图形成一张完整可用的地图"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.291,
+                0.821,
+                0.301
+            ],
+            "angle": 0,
+            "content": "总体而言，Local Slam部分负责生成较好的子图，而Global Slam部分"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.494,
+                0.302,
+                0.76,
+                0.311
+            ],
+            "angle": 0,
+            "content": "进行全局优化，将不同的子图以最匹配的位姿融合在一起"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.391,
+                0.328,
+                0.607,
+                0.342
+            ],
+            "angle": 0,
+            "content": "图6 cartographer建图算法详解"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.149,
+                0.351,
+                0.85,
+                0.54
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.348,
+                0.542,
+                0.649,
+                0.557
+            ],
+            "angle": 0,
+            "content": "图7 cartographer建图功能对应的rqt_graph"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.148,
+                0.573,
+                0.848,
+                0.744
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.352,
+                0.755,
+                0.645,
+                0.769
+            ],
+            "angle": 0,
+            "content": "图8 cartographer建图功能功能对应的tf图"
+        }
+    ]
+]

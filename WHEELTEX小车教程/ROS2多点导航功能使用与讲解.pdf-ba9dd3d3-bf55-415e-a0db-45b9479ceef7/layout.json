@@ -1,0 +1,1002 @@
+{
+    "pdf_info": [
+        {
+            "para_blocks": [
+                {
+                    "bbox": [
+                        86,
+                        74,
+                        396,
+                        100
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                74,
+                                396,
+                                100
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        74,
+                                        396,
+                                        100
+                                    ],
+                                    "type": "text",
+                                    "content": "ROS2多点导航功能使用与讲解"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "bbox": [
+                        88,
+                        123,
+                        188,
+                        144
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                88,
+                                123,
+                                188,
+                                144
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        123,
+                                        188,
+                                        144
+                                    ],
+                                    "type": "text",
+                                    "content": "1. 功能简介"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4
+                },
+                {
+                    "bbox": [
+                        86,
+                        158,
+                        502,
+                        221
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                158,
+                                502,
+                                221
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        158,
+                                        502,
+                                        221
+                                    ],
+                                    "type": "text",
+                                    "content": "ROS2 当中的多点导航功能，可以通过上位机 RVIZ2 中的【Publish Point】插件，在 Map 中点击对应的位置，然后小车的导航系统会自动按照顺序导航到相应的点并且进行循环。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "bbox": [
+                        86,
+                        237,
+                        180,
+                        258
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                237,
+                                180,
+                                258
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        237,
+                                        180,
+                                        258
+                                    ],
+                                    "type": "text",
+                                    "content": "2.使用方法"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6
+                },
+                {
+                    "bbox": [
+                        110,
+                        272,
+                        467,
+                        287
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                110,
+                                272,
+                                467,
+                                287
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        110,
+                                        272,
+                                        467,
+                                        287
+                                    ],
+                                    "type": "text",
+                                    "content": "在进行 SSH 远程登录后的终端运行 Navigation 导航对应的启动文件"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                },
+                {
+                    "bbox": [
+                        117,
+                        295,
+                        481,
+                        311
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                117,
+                                295,
+                                481,
+                                311
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        117,
+                                        295,
+                                        481,
+                                        311
+                                    ],
+                                    "type": "text",
+                                    "content": "(SSH 远程登录操作请查看 ROS2 小车上手操作文档或功能演示视频)"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8
+                },
+                {
+                    "bbox": [
+                        108,
+                        316,
+                        368,
+                        328
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                108,
+                                316,
+                                368,
+                                328
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        108,
+                                        316,
+                                        368,
+                                        328
+                                    ],
+                                    "type": "text",
+                                    "content": "ros2 launch wheeltec_nav2 wheeltec_nav2. launch.py"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        330,
+                        505,
+                        391
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                88,
+                                330,
+                                505,
+                                391
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        330,
+                                        505,
+                                        391
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                330,
+                                                505,
+                                                391
+                                            ],
+                                            "type": "image",
+                                            "image_path": "0875bfcbcb63a301ac0a2773cc8c7c8d826ce302c0a7f932616b04999e353c75.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 10,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                239,
+                                394,
+                                354,
+                                406
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        239,
+                                        394,
+                                        354,
+                                        406
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                239,
+                                                394,
+                                                354,
+                                                406
+                                            ],
+                                            "type": "text",
+                                            "content": "图1终端运行命令行示意图"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 11,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 10
+                },
+                {
+                    "bbox": [
+                        86,
+                        420,
+                        504,
+                        459
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                420,
+                                504,
+                                459
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        420,
+                                        504,
+                                        459
+                                    ],
+                                    "type": "text",
+                                    "content": "接着，在上位机的终端运行rviz2，并在rviz2的菜单栏中点击【Publish Point】，再点击Map视图中的相应位置来发布导航点。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 12
+                },
+                {
+                    "bbox": [
+                        109,
+                        465,
+                        137,
+                        475
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                109,
+                                465,
+                                137,
+                                475
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        109,
+                                        465,
+                                        137,
+                                        475
+                                    ],
+                                    "type": "text",
+                                    "content": "rviz2"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 13
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        143,
+                        478,
+                        448,
+                        678
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                143,
+                                478,
+                                448,
+                                678
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        143,
+                                        478,
+                                        448,
+                                        678
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                143,
+                                                478,
+                                                448,
+                                                678
+                                            ],
+                                            "type": "image",
+                                            "image_path": "ad03480aa72471416371b4ef5d185fbc37131bf1897ae167c67277c0c906dba3.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 14,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                231,
+                                682,
+                                361,
+                                694
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        231,
+                                        682,
+                                        361,
+                                        694
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                231,
+                                                682,
+                                                361,
+                                                694
+                                            ],
+                                            "type": "text",
+                                            "content": "图2ROS2多点导航效果示意图"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 15,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 14
+                },
+                {
+                    "bbox": [
+                        110,
+                        708,
+                        359,
+                        723
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                110,
+                                708,
+                                359,
+                                723
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        110,
+                                        708,
+                                        359,
+                                        723
+                                    ],
+                                    "type": "text",
+                                    "content": "随即小车就会按照我们发布的导航点进行移动。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 16
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        12,
+                        54,
+                        54
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                12,
+                                54,
+                                54
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        12,
+                                        54,
+                                        54
+                                    ],
+                                    "type": "text",
+                                    "content": "中"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        59,
+                        17,
+                        155,
+                        32
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                59,
+                                17,
+                                155,
+                                32
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        59,
+                                        17,
+                                        155,
+                                        32
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "bbox": [
+                        60,
+                        34,
+                        145,
+                        41
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                60,
+                                34,
+                                145,
+                                41
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        60,
+                                        34,
+                                        145,
+                                        41
+                                    ],
+                                    "type": "text",
+                                    "content": "INTELLIGENT TECHNOLOGY"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "bbox": [
+                        270,
+                        775,
+                        340,
+                        787
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                270,
+                                775,
+                                340,
+                                787
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        270,
+                                        775,
+                                        340,
+                                        787
+                                    ],
+                                    "type": "text",
+                                    "content": "第1页共2页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 17
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 0
+        },
+        {
+            "para_blocks": [
+                {
+                    "bbox": [
+                        88,
+                        76,
+                        178,
+                        97
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                88,
+                                76,
+                                178,
+                                97
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        76,
+                                        178,
+                                        97
+                                    ],
+                                    "type": "text",
+                                    "content": "3.注意事项"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "bbox": [
+                        88,
+                        111,
+                        496,
+                        151
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                88,
+                                111,
+                                496,
+                                151
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        111,
+                                        496,
+                                        151
+                                    ],
+                                    "type": "text",
+                                    "content": "如果发布导航点之后小车没有生成路径，需要检查在【Panels】-->【Tool Projecties】-->【Publish Point】组件中的话题名是否为“/clicked_point”。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "bbox": [
+                        88,
+                        167,
+                        178,
+                        187
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                88,
+                                167,
+                                178,
+                                187
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        167,
+                                        178,
+                                        187
+                                    ],
+                                    "type": "text",
+                                    "content": "4.功能讲解"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "bbox": [
+                        88,
+                        201,
+                        505,
+                        264
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                88,
+                                201,
+                                505,
+                                264
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        201,
+                                        505,
+                                        264
+                                    ],
+                                    "type": "text",
+                                    "content": "多点导航功能涉及源码主要存放于工作空间下【nav2_waypoint_cycle】功能包中，ROS2 多点导航功能作为一个辅助节点可以单独启动或者添加在 launch.py 中使用。在小车环境中，启动节点一般添加在 wheeltec nav2.launch.py 文件中。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4
+                },
+                {
+                    "type": "code",
+                    "bbox": [
+                        124,
+                        269,
+                        315,
+                        343
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                124,
+                                269,
+                                315,
+                                343
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        124,
+                                        269,
+                                        315,
+                                        343
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                124,
+                                                269,
+                                                315,
+                                                343
+                                            ],
+                                            "type": "text",
+                                            "content": "waypoint_cycle = Node(\n    name=' waypoint_cycle',\n    package='nav2 Waypoint_cycle',\n    executable='nav2_Waypoint_cycle',\n)"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 5,
+                            "angle": 0,
+                            "type": "code_body"
+                        }
+                    ],
+                    "index": 5,
+                    "sub_type": "code",
+                    "guess_lang": "python"
+                },
+                {
+                    "bbox": [
+                        88,
+                        349,
+                        506,
+                        435
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                88,
+                                349,
+                                506,
+                                435
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        349,
+                                        506,
+                                        435
+                                    ],
+                                    "type": "text",
+                                    "content": "ROS2 多点导航功能，主要是通过订阅上位机发布的【/clicked_point】话题，记录点击位置，并将其作为目标点发送到【/goal Pose】话题，小车的导航系统会自动进行导航到点的操作，通过订阅导航状态【/navigate_to Pose/_action/status】并判断是否执行完成，来确定是否继续发送下一个目标点。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        444,
+                        505,
+                        697
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                88,
+                                444,
+                                505,
+                                697
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        444,
+                                        505,
+                                        697
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                444,
+                                                505,
+                                                697
+                                            ],
+                                            "type": "image",
+                                            "image_path": "b0f2279472a420d04e4bb4abbdb32ea1c7dfaca7973918cb21210aed4e46f158.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 7,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                211,
+                                705,
+                                382,
+                                719
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        211,
+                                        705,
+                                        382,
+                                        719
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                211,
+                                                705,
+                                                382,
+                                                719
+                                            ],
+                                            "type": "text",
+                                            "content": "图3 ROS2多点导航功能对应的rqt_graph"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 7
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        12,
+                        156,
+                        55
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                12,
+                                156,
+                                55
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        12,
+                                        156,
+                                        55
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        270,
+                        775,
+                        340,
+                        788
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                270,
+                                775,
+                                340,
+                                788
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        270,
+                                        775,
+                                        340,
+                                        788
+                                    ],
+                                    "type": "text",
+                                    "content": "第2页共2页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 1
+        }
+    ],
+    "_backend": "vlm",
+    "_version_name": "2.6.4"
+}

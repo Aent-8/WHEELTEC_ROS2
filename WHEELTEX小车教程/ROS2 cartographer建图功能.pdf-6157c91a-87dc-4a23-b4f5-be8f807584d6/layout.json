@@ -1,0 +1,2194 @@
+{
+    "pdf_info": [
+        {
+            "para_blocks": [
+                {
+                    "bbox": [
+                        87,
+                        74,
+                        483,
+                        100
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                87,
+                                74,
+                                483,
+                                100
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        87,
+                                        74,
+                                        483,
+                                        100
+                                    ],
+                                    "type": "text",
+                                    "content": "ROS2 cartographer 建图功能使用与讲解"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "bbox": [
+                        88,
+                        123,
+                        178,
+                        143
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                88,
+                                123,
+                                178,
+                                143
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        123,
+                                        178,
+                                        143
+                                    ],
+                                    "type": "text",
+                                    "content": "1.功能简介"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4
+                },
+                {
+                    "bbox": [
+                        86,
+                        158,
+                        504,
+                        219
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                158,
+                                504,
+                                219
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        158,
+                                        504,
+                                        219
+                                    ],
+                                    "type": "text",
+                                    "content": "Cartographer 是一个跨多个平台和传感器配置提供 2D 和 3D 实时同步定位和映射 (SLAM) 的系统。出厂镜像中已安装好 cartographer 建图算法, 用户自行安装请运行以下指令:"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "code",
+                    "bbox": [
+                        108,
+                        226,
+                        327,
+                        238
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                108,
+                                226,
+                                327,
+                                238
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        108,
+                                        226,
+                                        327,
+                                        238
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                108,
+                                                226,
+                                                327,
+                                                238
+                                            ],
+                                            "type": "text",
+                                            "content": "sudo apt install ros-humble-cartographer*"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 6,
+                            "angle": 0,
+                            "type": "code_body"
+                        }
+                    ],
+                    "index": 6,
+                    "sub_type": "code",
+                    "guess_lang": "txt"
+                },
+                {
+                    "bbox": [
+                        86,
+                        244,
+                        348,
+                        259
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                244,
+                                348,
+                                259
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        244,
+                                        348,
+                                        259
+                                    ],
+                                    "type": "text",
+                                    "content": "源码仓库：https://github.com/ros2/cartographer_ros"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                },
+                {
+                    "bbox": [
+                        87,
+                        268,
+                        400,
+                        283
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                87,
+                                268,
+                                400,
+                                283
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        87,
+                                        268,
+                                        400,
+                                        283
+                                    ],
+                                    "type": "text",
+                                    "content": "官方文档：https://google-cartographer.readthedocs.io/en/latest/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8
+                },
+                {
+                    "bbox": [
+                        86,
+                        299,
+                        179,
+                        320
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                299,
+                                179,
+                                320
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        299,
+                                        179,
+                                        320
+                                    ],
+                                    "type": "text",
+                                    "content": "2.使用方法"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                },
+                {
+                    "bbox": [
+                        110,
+                        334,
+                        454,
+                        349
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                110,
+                                334,
+                                454,
+                                349
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        110,
+                                        334,
+                                        454,
+                                        349
+                                    ],
+                                    "type": "text",
+                                    "content": "在进行 SSH 远程登录后的终端运行雷达跟随功能对应的启动文件"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 10
+                },
+                {
+                    "bbox": [
+                        116,
+                        358,
+                        480,
+                        372
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                116,
+                                358,
+                                480,
+                                372
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        116,
+                                        358,
+                                        480,
+                                        372
+                                    ],
+                                    "type": "text",
+                                    "content": "(SSH 远程登录操作请查看 ROS2 小车上手操作文档或功能演示视频)"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 11
+                },
+                {
+                    "type": "code",
+                    "bbox": [
+                        108,
+                        379,
+                        405,
+                        391
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                108,
+                                379,
+                                405,
+                                391
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        108,
+                                        379,
+                                        405,
+                                        391
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                108,
+                                                379,
+                                                405,
+                                                391
+                                            ],
+                                            "type": "text",
+                                            "content": "ros2 launch wheeltec_carographer cartographer. launch.py"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 12,
+                            "angle": 0,
+                            "type": "code_body"
+                        }
+                    ],
+                    "index": 12,
+                    "sub_type": "code",
+                    "guess_lang": "txt"
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        89,
+                        395,
+                        504,
+                        435
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                89,
+                                395,
+                                504,
+                                435
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        89,
+                                        395,
+                                        504,
+                                        435
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                89,
+                                                395,
+                                                504,
+                                                435
+                                            ],
+                                            "type": "image",
+                                            "image_path": "4491d80cbf321e0ddfbb353a3bcb3b36c6cc038043a13ea3e7fadf3dd8a285e6.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 13,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                229,
+                                441,
+                                363,
+                                453
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        229,
+                                        441,
+                                        363,
+                                        453
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                229,
+                                                441,
+                                                363,
+                                                453
+                                            ],
+                                            "type": "text",
+                                            "content": "图1运行cartographer建图功能"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 14,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 13
+                },
+                {
+                    "bbox": [
+                        110,
+                        467,
+                        367,
+                        481
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                110,
+                                467,
+                                367,
+                                481
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        110,
+                                        467,
+                                        367,
+                                        481
+                                    ],
+                                    "type": "text",
+                                    "content": "在虚拟机终端开启rviz可视化工具查看建图效果"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 15
+                },
+                {
+                    "type": "code",
+                    "bbox": [
+                        109,
+                        488,
+                        138,
+                        499
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                109,
+                                488,
+                                138,
+                                499
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        109,
+                                        488,
+                                        138,
+                                        499
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                109,
+                                                488,
+                                                138,
+                                                499
+                                            ],
+                                            "type": "text",
+                                            "content": "rviz2"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 16,
+                            "angle": 0,
+                            "type": "code_body"
+                        }
+                    ],
+                    "index": 16,
+                    "sub_type": "code",
+                    "guess_lang": "txt"
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        118,
+                        508,
+                        476,
+                        543
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                118,
+                                508,
+                                476,
+                                543
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        118,
+                                        508,
+                                        476,
+                                        543
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                118,
+                                                508,
+                                                476,
+                                                543
+                                            ],
+                                            "type": "image",
+                                            "image_path": "e1070079287cedd08ed886a74b3247abcca05aac8c2572a66043b6f07c2d8c33.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 17,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                242,
+                                550,
+                                349,
+                                561
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        242,
+                                        550,
+                                        349,
+                                        561
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                242,
+                                                550,
+                                                349,
+                                                561
+                                            ],
+                                            "type": "text",
+                                            "content": "图2运行rviz可视化工具"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 18,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 17
+                },
+                {
+                    "bbox": [
+                        110,
+                        576,
+                        464,
+                        591
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                110,
+                                576,
+                                464,
+                                591
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        110,
+                                        576,
+                                        464,
+                                        591
+                                    ],
+                                    "type": "text",
+                                    "content": "添加tf、model、scan、map等，成功运行后rviz可视化界面如下图"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 19
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        12,
+                        54,
+                        54
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                12,
+                                54,
+                                54
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        12,
+                                        54,
+                                        54
+                                    ],
+                                    "type": "text",
+                                    "content": "中"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        59,
+                        17,
+                        155,
+                        32
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                59,
+                                17,
+                                155,
+                                32
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        59,
+                                        17,
+                                        155,
+                                        32
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "bbox": [
+                        60,
+                        34,
+                        145,
+                        41
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                60,
+                                34,
+                                145,
+                                41
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        60,
+                                        34,
+                                        145,
+                                        41
+                                    ],
+                                    "type": "text",
+                                    "content": "INTELLIGENT TECHNOLOGY"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "bbox": [
+                        270,
+                        775,
+                        340,
+                        787
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                270,
+                                775,
+                                340,
+                                787
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        270,
+                                        775,
+                                        340,
+                                        787
+                                    ],
+                                    "type": "text",
+                                    "content": "第1页共4页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 20
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 0
+        },
+        {
+            "para_blocks": [
+                {
+                    "type": "image",
+                    "bbox": [
+                        101,
+                        75,
+                        491,
+                        330
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                101,
+                                75,
+                                491,
+                                330
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        101,
+                                        75,
+                                        491,
+                                        330
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                101,
+                                                75,
+                                                491,
+                                                330
+                                            ],
+                                            "type": "image",
+                                            "image_path": "a83d5ea9408dd581d44d4b806d9be8adf6c19463816ebf815b69c0a6ba24a5f9.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 3,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                259,
+                                338,
+                                333,
+                                350
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        259,
+                                        338,
+                                        333,
+                                        350
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                259,
+                                                338,
+                                                333,
+                                                350
+                                            ],
+                                            "type": "text",
+                                            "content": "图3rviz显示效果"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 4,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "bbox": [
+                        111,
+                        364,
+                        486,
+                        379
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                111,
+                                364,
+                                486,
+                                379
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        111,
+                                        364,
+                                        486,
+                                        379
+                                    ],
+                                    "type": "text",
+                                    "content": "可以使用键盘控制/蓝牙控制/航模控制/USB 手柄控制小车运动完成建图"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "bbox": [
+                        116,
+                        387,
+                        419,
+                        401
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                116,
+                                387,
+                                419,
+                                401
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        116,
+                                        387,
+                                        419,
+                                        401
+                                    ],
+                                    "type": "text",
+                                    "content": "（小车的运动控制方式请查看其他相关的ROS2功能视频）"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6
+                },
+                {
+                    "bbox": [
+                        86,
+                        411,
+                        504,
+                        449
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                411,
+                                504,
+                                449
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        411,
+                                        504,
+                                        449
+                                    ],
+                                    "type": "text",
+                                    "content": "如果 rviz 没有显示模型，需要检查 RobotModel 中的 Description 有没有选中话题，话题为/robot_description。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        213,
+                        454,
+                        379,
+                        589
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                213,
+                                454,
+                                379,
+                                589
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        213,
+                                        454,
+                                        379,
+                                        589
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                213,
+                                                454,
+                                                379,
+                                                589
+                                            ],
+                                            "type": "image",
+                                            "image_path": "10f71b390e07ffd331b87be0041b5c11d0469e1a5963ad5d586e0cdf0f1d3707.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 8,
+                            "angle": 0,
+                            "type": "image_body"
+                        }
+                    ],
+                    "index": 8
+                },
+                {
+                    "bbox": [
+                        86,
+                        607,
+                        178,
+                        627
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                607,
+                                178,
+                                627
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        607,
+                                        178,
+                                        627
+                                    ],
+                                    "type": "text",
+                                    "content": "3.注意事项"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                },
+                {
+                    "bbox": [
+                        86,
+                        641,
+                        504,
+                        678
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                641,
+                                504,
+                                678
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        641,
+                                        504,
+                                        678
+                                    ],
+                                    "type": "text",
+                                    "content": "建图后如想用所建地图进行导航，需要进行保存地图操作，同样需要在进行SSH后的终端运行对应命令行"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 10
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        683,
+                        505,
+                        730
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                88,
+                                683,
+                                505,
+                                730
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        683,
+                                        505,
+                                        730
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                683,
+                                                505,
+                                                730
+                                            ],
+                                            "type": "image",
+                                            "image_path": "1972e4aa4d9717040b97373c83ca72f85c4f871a7219c3e683aae72143f23e96.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 11,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                234,
+                                732,
+                                357,
+                                744
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        234,
+                                        732,
+                                        357,
+                                        744
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                234,
+                                                732,
+                                                357,
+                                                744
+                                            ],
+                                            "type": "text",
+                                            "content": "图4运行保存地图文件命令行"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 12,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 11
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        12,
+                        54,
+                        55
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                12,
+                                54,
+                                55
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        12,
+                                        54,
+                                        55
+                                    ],
+                                    "type": "text",
+                                    "content": "中"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        59,
+                        17,
+                        155,
+                        32
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                59,
+                                17,
+                                155,
+                                32
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        59,
+                                        17,
+                                        155,
+                                        32
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "bbox": [
+                        60,
+                        34,
+                        145,
+                        41
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                60,
+                                34,
+                                145,
+                                41
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        60,
+                                        34,
+                                        145,
+                                        41
+                                    ],
+                                    "type": "text",
+                                    "content": "INTELLIGENT TECHNOLOGY"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "bbox": [
+                        270,
+                        775,
+                        340,
+                        787
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                270,
+                                775,
+                                340,
+                                787
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        270,
+                                        775,
+                                        340,
+                                        787
+                                    ],
+                                    "type": "text",
+                                    "content": "第2页共4页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 13
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 1
+        },
+        {
+            "para_blocks": [
+                {
+                    "bbox": [
+                        86,
+                        75,
+                        506,
+                        113
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                75,
+                                506,
+                                113
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        75,
+                                        506,
+                                        113
+                                    ],
+                                    "type": "text",
+                                    "content": "成功保存地图后，终端会有对应的提示信息，提示我们地图文件已经保存到对应的路径下"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        124,
+                        517,
+                        251
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                88,
+                                124,
+                                517,
+                                251
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        124,
+                                        517,
+                                        251
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                124,
+                                                517,
+                                                251
+                                            ],
+                                            "type": "image",
+                                            "image_path": "fbe465ec4b09aa98205aca101a7af72dcf757beab239a857803745694f75e5b2.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 2,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                234,
+                                260,
+                                358,
+                                272
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        234,
+                                        260,
+                                        358,
+                                        272
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                234,
+                                                260,
+                                                358,
+                                                272
+                                            ],
+                                            "type": "text",
+                                            "content": "图5 保存地图成功的终端显示"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 3,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "bbox": [
+                        86,
+                        286,
+                        502,
+                        324
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                286,
+                                502,
+                                324
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        286,
+                                        502,
+                                        324
+                                    ],
+                                    "type": "text",
+                                    "content": "此时可以在~/wheeltec_ros2/src/wheeltec_robot_nav2/map 目录下看到地图文件 WHEELTEC.pgm 和 WHEELTEC.yaml，双击可查看地图图像。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4
+                },
+                {
+                    "bbox": [
+                        86,
+                        333,
+                        505,
+                        394
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                333,
+                                505,
+                                394
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        333,
+                                        505,
+                                        394
+                                    ],
+                                    "type": "text",
+                                    "content": "Map Server 是用于处理堆栈的地图加载请求并托管地图主题的服务器，同时它也是一个地图保存服务器，根据服务请求保存地图。存在一个类似于 ROS 1 的地图保护程序 CLI，用于单个地图保存。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "bbox": [
+                        110,
+                        402,
+                        354,
+                        417
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                110,
+                                402,
+                                354,
+                                417
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        110,
+                                        402,
+                                        354,
+                                        417
+                                    ],
+                                    "type": "text",
+                                    "content": "若想指定地图保存路径，也可以使用以下指令"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6
+                },
+                {
+                    "type": "code",
+                    "bbox": [
+                        108,
+                        423,
+                        437,
+                        437
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                108,
+                                423,
+                                437,
+                                437
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        108,
+                                        423,
+                                        437,
+                                        437
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                108,
+                                                423,
+                                                437,
+                                                437
+                                            ],
+                                            "type": "text",
+                                            "content": "ros2 run nav2_map_server map savercli -f <map_dir>/<map_name>"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 7,
+                            "angle": 0,
+                            "type": "code_body"
+                        }
+                    ],
+                    "index": 7,
+                    "sub_type": "code",
+                    "guess_lang": "txt"
+                },
+                {
+                    "bbox": [
+                        86,
+                        451,
+                        179,
+                        470
+                    ],
+                    "type": "title",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                451,
+                                179,
+                                470
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        451,
+                                        179,
+                                        470
+                                    ],
+                                    "type": "text",
+                                    "content": "4.功能讲解"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8
+                },
+                {
+                    "bbox": [
+                        86,
+                        486,
+                        507,
+                        618
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                86,
+                                486,
+                                507,
+                                618
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        86,
+                                        486,
+                                        507,
+                                        618
+                                    ],
+                                    "type": "text",
+                                    "content": "Cartographer 建图功能的启动，包括启动底盘与雷达等硬件配件与启动 cartographer 建图相关节点，cartographer 建图算法总共可以分为两个部分：第一个是 Local SLAM，主要是利用里程计与 IMU 数据做推算，与雷达数据匹配，形成子图；第二个是 Global SLAM，主要是回环检测，后端优化使子图拼凑为完整地图。总体而言，Local SLAM 负责生成较好的子图，而 Global SLAM 用于融合子图输出地图"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        12,
+                        155,
+                        55
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                12,
+                                155,
+                                55
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        12,
+                                        155,
+                                        55
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        270,
+                        775,
+                        340,
+                        787
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                270,
+                                775,
+                                340,
+                                787
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        270,
+                                        775,
+                                        340,
+                                        787
+                                    ],
+                                    "type": "text",
+                                    "content": "第3页共4页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 10
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 2
+        },
+        {
+            "para_blocks": [
+                {
+                    "type": "image",
+                    "bbox": [
+                        99,
+                        82,
+                        495,
+                        221
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                99,
+                                82,
+                                495,
+                                221
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        99,
+                                        82,
+                                        495,
+                                        221
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                99,
+                                                82,
+                                                495,
+                                                221
+                                            ],
+                                            "type": "image",
+                                            "image_path": "ac48fa1e8279037aee0416b250fb4ec75e7e9276b7950edbc5aa4be47cc80ad4.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 3,
+                            "angle": 0,
+                            "type": "image_body"
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "bbox": [
+                        293,
+                        222,
+                        320,
+                        229
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                293,
+                                222,
+                                320,
+                                229
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        293,
+                                        222,
+                                        320,
+                                        229
+                                    ],
+                                    "type": "text",
+                                    "content": "回环检测"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "bbox": [
+                        293,
+                        230,
+                        420,
+                        238
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                293,
+                                230,
+                                420,
+                                238
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        293,
+                                        230,
+                                        420,
+                                        238
+                                    ],
+                                    "type": "text",
+                                    "content": "后端优化，全部子图形成一张完整可用的地图"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6
+                },
+                {
+                    "bbox": [
+                        293,
+                        244,
+                        488,
+                        253
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                293,
+                                244,
+                                488,
+                                253
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        293,
+                                        244,
+                                        488,
+                                        253
+                                    ],
+                                    "type": "text",
+                                    "content": "总体而言，Local Slam部分负责生成较好的子图，而Global Slam部分"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                },
+                {
+                    "bbox": [
+                        293,
+                        253,
+                        452,
+                        261
+                    ],
+                    "type": "text",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                293,
+                                253,
+                                452,
+                                261
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        293,
+                                        253,
+                                        452,
+                                        261
+                                    ],
+                                    "type": "text",
+                                    "content": "进行全局优化，将不同的子图以最匹配的位姿融合在一起"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        295,
+                        505,
+                        454
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                232,
+                                275,
+                                361,
+                                287
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        232,
+                                        275,
+                                        361,
+                                        287
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                232,
+                                                275,
+                                                361,
+                                                287
+                                            ],
+                                            "type": "text",
+                                            "content": "图6 cartographer建图算法详解"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 9,
+                            "angle": 0,
+                            "type": "image_caption"
+                        },
+                        {
+                            "bbox": [
+                                88,
+                                295,
+                                505,
+                                454
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        295,
+                                        505,
+                                        454
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                295,
+                                                505,
+                                                454
+                                            ],
+                                            "type": "image",
+                                            "image_path": "7da8d3761e03192384735397303df4f008ec26d9abc76de56ef2c50117d19711.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 10,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                207,
+                                455,
+                                386,
+                                468
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        207,
+                                        455,
+                                        386,
+                                        468
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                207,
+                                                455,
+                                                386,
+                                                468
+                                            ],
+                                            "type": "text",
+                                            "content": "图7 cartographer建图功能对应的rqt_graph"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 11,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 10
+                },
+                {
+                    "type": "image",
+                    "bbox": [
+                        88,
+                        481,
+                        504,
+                        625
+                    ],
+                    "blocks": [
+                        {
+                            "bbox": [
+                                88,
+                                481,
+                                504,
+                                625
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        88,
+                                        481,
+                                        504,
+                                        625
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                88,
+                                                481,
+                                                504,
+                                                625
+                                            ],
+                                            "type": "image",
+                                            "image_path": "bfdaa68b7483f62d2ca6a95d70b3b64553f2711211f80cbb5c07bbd73902aac9.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 12,
+                            "angle": 0,
+                            "type": "image_body"
+                        },
+                        {
+                            "bbox": [
+                                209,
+                                634,
+                                383,
+                                646
+                            ],
+                            "lines": [
+                                {
+                                    "bbox": [
+                                        209,
+                                        634,
+                                        383,
+                                        646
+                                    ],
+                                    "spans": [
+                                        {
+                                            "bbox": [
+                                                209,
+                                                634,
+                                                383,
+                                                646
+                                            ],
+                                            "type": "text",
+                                            "content": "图8 cartographer建图功能功能对应的tf图"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 13,
+                            "angle": 0,
+                            "type": "image_caption"
+                        }
+                    ],
+                    "index": 12
+                }
+            ],
+            "discarded_blocks": [
+                {
+                    "bbox": [
+                        17,
+                        11,
+                        55,
+                        54
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                17,
+                                11,
+                                55,
+                                54
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        17,
+                                        11,
+                                        55,
+                                        54
+                                    ],
+                                    "type": "text",
+                                    "content": "中"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "bbox": [
+                        59,
+                        17,
+                        154,
+                        32
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                59,
+                                17,
+                                154,
+                                32
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        59,
+                                        17,
+                                        154,
+                                        32
+                                    ],
+                                    "type": "text",
+                                    "content": "WHEELTEC"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "bbox": [
+                        60,
+                        34,
+                        145,
+                        41
+                    ],
+                    "type": "header",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                60,
+                                34,
+                                145,
+                                41
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        60,
+                                        34,
+                                        145,
+                                        41
+                                    ],
+                                    "type": "text",
+                                    "content": "INTELLIGENT TECHNOLOGY"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "bbox": [
+                        292,
+                        775,
+                        340,
+                        787
+                    ],
+                    "type": "page_number",
+                    "angle": 0,
+                    "lines": [
+                        {
+                            "bbox": [
+                                292,
+                                775,
+                                340,
+                                787
+                            ],
+                            "spans": [
+                                {
+                                    "bbox": [
+                                        292,
+                                        775,
+                                        340,
+                                        787
+                                    ],
+                                    "type": "text",
+                                    "content": "页共4页"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4
+                }
+            ],
+            "page_size": [
+                595,
+                841
+            ],
+            "page_idx": 3
+        }
+    ],
+    "_backend": "vlm",
+    "_version_name": "2.6.4"
+}

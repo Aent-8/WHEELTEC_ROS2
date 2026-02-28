@@ -1,0 +1,1452 @@
+[
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.014,
+                0.262,
+                0.066
+            ],
+            "angle": 0,
+            "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.147,
+                0.089,
+                0.646,
+                0.12
+            ],
+            "angle": 0,
+            "content": "ROS2 2D 导航功能使用与讲解"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.148,
+                0.147,
+                0.301,
+                0.172
+            ],
+            "angle": 0,
+            "content": "1.功能简介"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.175,
+                0.183,
+                0.3,
+                0.202
+            ],
+            "angle": 0,
+            "content": "① Nav2 概述"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.213,
+                0.851,
+                0.314
+            ],
+            "angle": 0,
+            "content": "Nav2 项目是 ROS Navigation Stack 的继承者。该项目旨在找到一种让移动机器人从 A 点移动到 B 点的安全方法。它也可以应用于涉及机器人导航的其他应用，例如跟随动态点。这将完成动态路径规划、计算电机速度、避开障碍物和结构恢复行为。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.324,
+                0.848,
+                0.398
+            ],
+            "angle": 0,
+            "content": "Nav2 的预期输入是符合 REP-105 的 TF 转换，如果使用静态成本地图层，则为地图源，BT XML 文件和任何相关的传感器数据源。然后它将为完整或非完整机器人的电机提供有效的速度命令以跟随。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.298,
+                0.407,
+                0.761,
+                0.637
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.648,
+                0.371,
+                0.665
+            ],
+            "angle": 0,
+            "content": "Nav2具有以下工具："
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.676,
+                0.556,
+                0.693
+            ],
+            "angle": 0,
+            "content": "加载、服务和存储地图（地图服务器）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.187,
+                0.704,
+                0.486,
+                0.721
+            ],
+            "angle": 0,
+            "content": "- 在地图上定位机器人 (AMCL)"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.731,
+                0.675,
+                0.749
+            ],
+            "angle": 0,
+            "content": "- 围绕障碍物规划从 A 到 B 的路径（Nav2 规划器）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.187,
+                0.759,
+                0.549,
+                0.777
+            ],
+            "angle": 0,
+            "content": "- 按照路径控制机器人（Nav2 控制器）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.187,
+                0.787,
+                0.643,
+                0.804
+            ],
+            "angle": 0,
+            "content": "- 平滑路径计划更加连续和可行（Nav2 Smoother）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.815,
+                0.767,
+                0.833
+            ],
+            "angle": 0,
+            "content": "- 将传感器数据转换为世界的成本地图表示（Nav2 Costmap 2D）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.842,
+                0.811,
+                0.86
+            ],
+            "angle": 0,
+            "content": "- 使用行为树构建复杂的机器人行为（Nav2 行为树和 BT Navigator）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.187,
+                0.87,
+                0.633,
+                0.888
+            ],
+            "angle": 0,
+            "content": "- 计算发生故障时的恢复行为（Nav2 Recoveries）"
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.186,
+                0.676,
+                0.811,
+                0.888
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.451,
+                0.922,
+                0.578,
+                0.937
+            ],
+            "angle": 0,
+            "content": "第1页共10页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.014,
+                0.263,
+                0.066
+            ],
+            "angle": 0,
+            "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.091,
+                0.58,
+                0.108
+            ],
+            "angle": 0,
+            "content": "\\(\\bullet\\) 跟随顺序航点（Nav2Waypoint Follower）"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.118,
+                0.73,
+                0.136
+            ],
+            "angle": 0,
+            "content": "- 管理服务器的生命周期和看门狗 (Nav2 Lifecycle Manager)"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.187,
+                0.146,
+                0.657,
+                0.163
+            ],
+            "angle": 0,
+            "content": "- 启用用户的自定义算法和行为的插件 (Nav2 Core)"
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.186,
+                0.091,
+                0.73,
+                0.163
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.174,
+                0.853,
+                0.303
+            ],
+            "angle": 0,
+            "content": "NavFn 使用 A* 或 Dijkstra 算法计算从姿势到目标姿势的合适路径。DWB 将使用 DWA 算法来计算遵循路径的控制结果，并使用其自己的几个插件用于轨迹修正。恢复行为包括：等待、旋转、清除成本图和备份。有一套 BT 插件可以调用这些服务器和计算条件。最后，还有一组 Rviz 插件，用于与堆栈交互并控制生命周期。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.176,
+                0.312,
+                0.338,
+                0.33
+            ],
+            "angle": 0,
+            "content": "② ROS1 To ROS2"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.147,
+                0.34,
+                0.846,
+                0.386
+            ],
+            "angle": 0,
+            "content": "从 ROS1 到 ROS2，Navigation 的变化是巨大的。而其中最为显著的变化则是使用行为树来组合各个功能模块，以实现搭乐高积木的开发效果。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.396,
+                0.851,
+                0.499
+            ],
+            "angle": 0,
+            "content": "ROS1中的导航主要由move_base来组合各个模块的功能。在move_base中实现了一个状态机，全局路径规划器和局部路径规划器都是以插件的形式在相应的状态中被调用的。P2P导航的流程是：先在一个状态里调用全局路径规划器，然后进入到另外一个状态传路径给局部路径规划器，并使其执行该路径。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.507,
+                0.853,
+                0.666
+            ],
+            "angle": 0,
+            "content": "Nav2不再是一个单一的整体状态机，而是利用动作服务器和ROS2的低延迟、可靠的通信来分离想法。各个功能的组织则有所不同。全局路径规划功能由各个全局路径规划的插件实现，这些插件被加载到PlanerServer中。可以通过相应的action向PlanerServer请求全局规划的路径。此时P2P导航流程为：行为树上的相应节点会向PlanerServer请求一条规划到目标点的路径。然后另一个树上的节点与ControllerServer通信，将规划好的路径发给ControllerServer去执行。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.674,
+                0.851,
+                0.748
+            ],
+            "angle": 0,
+            "content": "nav2(bt责任感在move_base顶层替换为Action接口，以使用基于树的操作模型完成导航任务。它使用行为树来实现更复杂的状态机并添加行为作为额外的动作服务器。这些行为树是可配置的XML。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.757,
+                0.851,
+                0.888
+            ],
+            "angle": 0,
+            "content": "计划、行为和控制器服务器也是BT导航器可以调用来计算的操作服务器。所有3个服务器都可以托管许多算法的许多插件，每个插件都可以从导航行为树中单独调用以实现特定行为。提供的默认插件是从ROS1移植而来的，即：DWB、NavFn以及类似的行为，例如旋转和清除成本图。还添加了等待固定持续时间的新行为。这些服务器通过它们的操作服务器从BT导航器调用以计算"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.451,
+                0.922,
+                0.578,
+                0.937
+            ],
+            "angle": 0,
+            "content": "第2页共10页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.262,
+                0.066
+            ],
+            "angle": 0,
+            "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.09,
+                0.591,
+                0.108
+            ],
+            "angle": 0,
+            "content": "结果或完成任务。状态由BT导航器行为树维护。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.118,
+                0.844,
+                0.163
+            ],
+            "angle": 0,
+            "content": "所有这些更改使得在启动/运行时用实现相同接口的任何其他算法替换任何这些节点成为可能。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.29,
+                0.177,
+                0.779,
+                0.374
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.187,
+                0.396,
+                0.302,
+                0.413
+            ],
+            "angle": 0,
+            "content": "移植功能包："
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.424,
+                0.414,
+                0.442
+            ],
+            "angle": 0,
+            "content": "amcl: 移植到 nav2_amcl"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.452,
+                0.521,
+                0.47
+            ],
+            "angle": 0,
+            "content": "map_server: 移植到 nav2_map_server"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.48,
+                0.679,
+                0.498
+            ],
+            "angle": 0,
+            "content": "nav2_planner: 替换 global_planner，托管 N 规划器插件"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.507,
+                0.685,
+                0.525
+            ],
+            "angle": 0,
+            "content": "nav2_controller: 替换 local_planner，托管 N 控制器插件"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.536,
+                0.501,
+                0.554
+            ],
+            "angle": 0,
+            "content": "Navfn: 移植到 nav2_navfn_planner"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.563,
+                0.783,
+                0.581
+            ],
+            "angle": 0,
+            "content": "DWB: 替换 DWA 并移植到 nav2_dwb_controller 元包下的 ROS 2"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.591,
+                0.55,
+                0.609
+            ],
+            "angle": 0,
+            "content": "nav_core: 移植为 nav2_core 并更新接口"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.619,
+                0.528,
+                0.637
+            ],
+            "angle": 0,
+            "content": "costmap_2d: 移植为 nav2_costmap_2d"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.646,
+                0.28,
+                0.663
+            ],
+            "angle": 0,
+            "content": "新功能包："
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.185,
+                0.674,
+                0.565,
+                0.693
+            ],
+            "angle": 0,
+            "content": "nav2(bt责任感：替换move_base状态机"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.185,
+                0.702,
+                0.633,
+                0.721
+            ],
+            "angle": 0,
+            "content": "nav2_lifecyclemanager: 处理服务器程序生命周期"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.185,
+                0.73,
+                0.737,
+                0.749
+            ],
+            "angle": 0,
+            "content": "nav2_waypoint_FOLLOWer：可以通过多个航点来执行复杂的任务"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.185,
+                0.758,
+                0.662,
+                0.777
+            ],
+            "angle": 0,
+            "content": "nav2_system/tests: 一组 CI 集成测试和模拟基础教程"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.785,
+                0.844,
+                0.831
+            ],
+            "angle": 0,
+            "content": "nav2_rvizPlugins: 一个 rviz 插件，用于控制 Navigation2 服务器、命令、取消和导航"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.185,
+                0.841,
+                0.77,
+                0.86
+            ],
+            "angle": 0,
+            "content": "nav2_expperimental: 深度强化学习控制器的实验（和不完整）工作"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.185,
+                0.869,
+                0.848,
+                0.887
+            ],
+            "angle": 0,
+            "content": "navigation2_behavior_trees: 行为树库的包装器，用于调用 ROS 动作服务器"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.176,
+                0.895,
+                0.478,
+                0.914
+            ],
+            "angle": 0,
+            "content": "③ WHEELTEC NAV2 的路径规划器"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.45,
+                0.922,
+                0.577,
+                0.937
+            ],
+            "angle": 0,
+            "content": "第3页共10页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.091,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.09,
+                0.848,
+                0.191
+            ],
+            "angle": 0,
+            "content": "WHLLTEC -Nav2 使用 Nav2 Planner 的服务器插件 SmacPlanner 作为规划师，使用 SmacPlannerHybrid 分支，使用 Reeds-shepp 运动模型的 SE2 Hybrid-A* 实现，具有更平滑和多分辨率的查询。支持差速、全向以及阿克曼运动模型。关于 SmacPlanner 的更多信息请查看："
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.203,
+                0.757,
+                0.22
+            ],
+            "angle": 0,
+            "content": "https://github.com/ros-planning/navigation2/tree/main/nav2_smac_planner"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.23,
+                0.854,
+                0.386
+            ],
+            "angle": 0,
+            "content": "局部轨迹规划器使用 RegulatedPurePursuitController 算法计算导航路径，它实现了纯追踪算法的变体来跟踪路径。这种变体我们称之为受监管的纯追踪算法，因为它对碰撞和线速度有额外的监管条款。它还实现了 Adaptive Pure Pursuit 算法背后的基础知识，以根据当前速度改变前瞻 距离。这个插件实现了 nav2_core::Controller 接口，允许它在导航堆栈中用作控制器服务器的动作服务器（controller_server）中的本地轨迹规划器。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.288,
+                0.396,
+                0.747,
+                0.61
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.619,
+                0.848,
+                0.719
+            ],
+            "angle": 0,
+            "content": "该控制器适用于所有类型的机器人，包括差速器、腿式和阿克曼转向车辆。它也可以用于全向平台，但不能充分利用底座的横向运动。如果需要用到横向运动，可以使用DWB算法，目前镜像默认使用RegulatedPurePursuitController做局部轨迹规划器。"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.176,
+                0.729,
+                0.346,
+                0.745
+            ],
+            "angle": 0,
+            "content": "④ WHEELTEC NAV2"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.758,
+                0.848,
+                0.802
+            ],
+            "angle": 0,
+            "content": "wheeltec.nav2功能包的主要作用是在机器人端实现2D导航与其它拓展性功能。"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.451,
+                0.922,
+                0.576,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第4页共10页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.092,
+                0.066
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.04
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.365,
+                0.085,
+                0.689,
+                0.251
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.257,
+                0.845,
+                0.303
+            ],
+            "angle": 0,
+            "content": "localization_launch.py 是启动机器人在地图中的定位，使用amcl蒙特卡洛定位，以及打开map_server节点加载地图；"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.199,
+                0.313,
+                0.847,
+                0.332
+            ],
+            "angle": 0,
+            "content": "navigation_launch.py 启动导航的一些插件，包括规划器、恢复器和行为树；"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.341,
+                0.85,
+                0.523
+            ],
+            "angle": 0,
+            "content": "在 wheeltec.nav2.launch.py 文件中，除了调用 navigation_launch.py 和 localization_launch.py 文件，还打开了初始化底层控制节点和雷达启动节点，将导航的地图传入 localization_launch.py 中，Nav2 的插件参数和行为树的相关参数传入 navigation_launch.py 文件。在 wheeltec.nav2.launch.py 文件中，如果设置 autostart: = False，则需要单击 RViz 中的开始按钮以初始化节点。同时需要确保 use_sim time 设置为 False，因为我们要使用系统时间而不是 Gazebo 中的模拟时间。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.185,
+                0.535,
+                0.785,
+                0.553
+            ],
+            "angle": 0,
+            "content": "map 文件夹存放导航所需要的地图，所以导航之前需要先构建地图。"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.563,
+                0.795,
+                0.609
+            ],
+            "angle": 0,
+            "content": "param 文件夹存放 Nav2 的插件参数和行为树的.yaml 文件，子文件夹 wheeltec_param 存放 WHLLTEC 不同车型的插件参数。"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.629,
+                0.301,
+                0.653
+            ],
+            "angle": 0,
+            "content": "2. 使用方法"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.67,
+                0.844,
+                0.716
+            ],
+            "angle": 0,
+            "content": "WHEELTEC NAV2 提供了两种导航方式，分别是点到点导航与路标跟随导航。首先将小车放置在建图起点，再运行导航功能。"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.176,
+                0.725,
+                0.315,
+                0.743
+            ],
+            "angle": 0,
+            "content": "① 点到点导航"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.754,
+                0.763,
+                0.772
+            ],
+            "angle": 0,
+            "content": "在进行 SSH 远程登录后的终端运行雷达跟随功能对应的启动文件"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.196,
+                0.782,
+                0.807,
+                0.798
+            ],
+            "angle": 0,
+            "content": "(SSH 远程登录操作请查看 ROS2 小车上手操作文档或功能演示视频)"
+        },
+        {
+            "type": "code",
+            "bbox": [
+                0.182,
+                0.806,
+                0.62,
+                0.822
+            ],
+            "angle": 0,
+            "content": "ros2 launch wheeltec_nav2 wheeltec_nav2. launch.py"
+        },
+        {
+            "type": "code",
+            "bbox": [
+                0.15,
+                0.826,
+                0.826,
+                0.856
+            ],
+            "angle": 0,
+            "content": "wheeltec@wheeltec:~80x13  \nwheeltec@wheeltec:~$ ros2 launch wheeltec.nav2 wheeltec.nav2.launch.py"
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.418,
+                0.862,
+                0.578,
+                0.876
+            ],
+            "angle": 0,
+            "content": "图1运行2D导航功能"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.893,
+                0.637,
+                0.91
+            ],
+            "angle": 0,
+            "content": "在虚拟机终端开启配置好的rviz文件查看建图效果"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.451,
+                0.922,
+                0.576,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第5页共10页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.014,
+                0.091,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.148,
+                0.085,
+                0.849,
+                0.139
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.411,
+                0.143,
+                0.587,
+                0.157
+            ],
+            "angle": 0,
+            "content": "图2运行rviz可视化工具"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.149,
+                0.173,
+                0.846,
+                0.219
+            ],
+            "angle": 0,
+            "content": "成功运行后 rviz 可视化界面如下图，点击【Nav2 Goal】或【Setgoal】发布导航点"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.174,
+                0.224,
+                0.825,
+                0.558
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.442,
+                0.56,
+                0.555,
+                0.574
+            ],
+            "angle": 0,
+            "content": "图3 发布导航点"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.174,
+                0.584,
+                0.825,
+                0.882
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.439,
+                0.884,
+                0.56,
+                0.898
+            ],
+            "angle": 0,
+            "content": "图4rviz显示效果"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.452,
+                0.922,
+                0.576,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第6页共10页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.014,
+                0.262,
+                0.066
+            ],
+            "angle": 0,
+            "content": "WHEELTEC INTELLIGENT TECHNOLOGY "
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.09,
+                0.853,
+                0.163
+            ],
+            "angle": 0,
+            "content": "在 Nav2 RViz 的左下角方向，用户可以直接通过 RVIZ2 面板找到预计到达时间、距离目标的剩余距离、导航开始后经过的时间以及导航操作期间执行的恢复次数等信息"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.174,
+                0.851,
+                0.22
+            ],
+            "angle": 0,
+            "content": "如果 rviz 没有显示模型，需要检查 RobotModel 中的 Description 有没有选中话题，话题为/robot_description。"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.359,
+                0.226,
+                0.639,
+                0.386
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.176,
+                0.395,
+                0.337,
+                0.414
+            ],
+            "angle": 0,
+            "content": "② 路标跟随导航"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.424,
+                0.851,
+                0.498
+            ],
+            "angle": 0,
+            "content": "路标跟踪是导航系统的基本功能。它告诉我们的系统如何使用导航到达多个目的地。在2D点到点导航的步骤下，运行启动2D导航的命令行并打开rviz2后，点击左下角的\" waypoint mode\"切换成路标跟随模式"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.379,
+                0.507,
+                0.659,
+                0.682
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.432,
+                0.689,
+                0.564,
+                0.704
+            ],
+            "angle": 0,
+            "content": "图5切换导航模式"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.186,
+                0.72,
+                0.735,
+                0.738
+            ],
+            "angle": 0,
+            "content": "到这一步，再点击rviz2上方的”Nav2 Goal\"开始设定路标位置"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.451,
+                0.922,
+                0.576,
+                0.937
+            ],
+            "angle": 0,
+            "content": "第7页共10页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.091,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.186,
+                0.086,
+                0.812,
+                0.453
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.397,
+                0.458,
+                0.599,
+                0.472
+            ],
+            "angle": 0,
+            "content": "图6 rviz 可视化工具显示效果"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.489,
+                0.831,
+                0.534
+            ],
+            "angle": 0,
+            "content": "标完位置后，点击右下角的\"Start Waypoint Following\"开始实现路标跟随。途中可以点击 Cancel 取消前往目标点"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.555,
+                0.301,
+                0.579
+            ],
+            "angle": 0,
+            "content": "3.注意事项"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.146,
+                0.596,
+                0.848,
+                0.669
+            ],
+            "angle": 0,
+            "content": "运行 2D 导航时需注意障碍物膨胀后, 小车是否能够正常规划路径进行导航,遇到狭窄位置或障碍物阻拦必经路径情况下, 小车可能会出现规划失败无法导航的情况。"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.146,
+                0.69,
+                0.301,
+                0.714
+            ],
+            "angle": 0,
+            "content": "4.功能讲解"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.145,
+                0.731,
+                0.848,
+                0.889
+            ],
+            "angle": 0,
+            "content": "2D导航功能的启动，包括设置地图路径、启动底盘与雷达等硬件配件与启动nav2导航相关节点，其中启动导航节点主要涉及两个文件：一个是localization_launch.py，它用于启动机器人在地图中的定位，使用amcl蒙特卡洛定位，以及map_server节点加载地图；另一个是navigation_launch.py，它包括启动导航的一些插件，包括规划器、恢复器和行为树。关于nav2的解析，感兴趣的朋友可以到网上查找更多详细信息"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.451,
+                0.922,
+                0.576,
+                0.937
+            ],
+            "angle": 0,
+            "content": "第8页共10页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.015,
+                0.093,
+                0.066
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.261,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.207,
+                0.1,
+                0.874,
+                0.386
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.439,
+                0.43,
+                0.56,
+                0.444
+            ],
+            "angle": 0,
+            "content": "图72D导航详解"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.107,
+                0.454,
+                0.923,
+                0.678
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.381,
+                0.681,
+                0.616,
+                0.696
+            ],
+            "angle": 0,
+            "content": "图82D导航功能对应的rqt_graph"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.452,
+                0.922,
+                0.576,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第9页共10页"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.03,
+                0.014,
+                0.093,
+                0.065
+            ],
+            "angle": 0,
+            "content": "中"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.1,
+                0.021,
+                0.26,
+                0.039
+            ],
+            "angle": 0,
+            "content": "WHEELTEC"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.102,
+                0.041,
+                0.245,
+                0.049
+            ],
+            "angle": 0,
+            "content": "INTELLIGENT TECHNOLOGY"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.147,
+                0.091,
+                0.849,
+                0.32
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.401,
+                0.329,
+                0.596,
+                0.342
+            ],
+            "angle": 0,
+            "content": "图92D导航功能对应的tf图"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.448,
+                0.923,
+                0.58,
+                0.936
+            ],
+            "angle": 0,
+            "content": "第10页共10页"
+        }
+    ]
+]

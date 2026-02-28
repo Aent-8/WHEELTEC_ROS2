@@ -1,0 +1,297 @@
+[
+    {
+        "type": "text",
+        "text": "ROS2多点导航功能使用与讲解",
+        "text_level": 1,
+        "bbox": [
+            144,
+            87,
+            665,
+            118
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "1. 功能简介",
+        "text_level": 1,
+        "bbox": [
+            147,
+            146,
+            315,
+            171
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ROS2 当中的多点导航功能，可以通过上位机 RVIZ2 中的【Publish Point】插件，在 Map 中点击对应的位置，然后小车的导航系统会自动按照顺序导航到相应的点并且进行循环。",
+        "bbox": [
+            144,
+            187,
+            843,
+            262
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "2.使用方法",
+        "text_level": 1,
+        "bbox": [
+            144,
+            281,
+            302,
+            306
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "在进行 SSH 远程登录后的终端运行 Navigation 导航对应的启动文件",
+        "bbox": [
+            184,
+            323,
+            784,
+            341
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "(SSH 远程登录操作请查看 ROS2 小车上手操作文档或功能演示视频)",
+        "bbox": [
+            196,
+            350,
+            808,
+            369
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ros2 launch wheeltec_nav2 wheeltec_nav2. launch.py",
+        "bbox": [
+            181,
+            375,
+            618,
+            390
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "image",
+        "img_path": "images/0875bfcbcb63a301ac0a2773cc8c7c8d826ce302c0a7f932616b04999e353c75.jpg",
+        "image_caption": [
+            "图1终端运行命令行示意图"
+        ],
+        "image_footnote": [],
+        "bbox": [
+            147,
+            392,
+            848,
+            464
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "接着，在上位机的终端运行rviz2，并在rviz2的菜单栏中点击【Publish Point】，再点击Map视图中的相应位置来发布导航点。",
+        "bbox": [
+            144,
+            499,
+            847,
+            545
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "rviz2",
+        "bbox": [
+            183,
+            552,
+            230,
+            564
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "image",
+        "img_path": "images/ad03480aa72471416371b4ef5d185fbc37131bf1897ae167c67277c0c906dba3.jpg",
+        "image_caption": [
+            "图2ROS2多点导航效果示意图"
+        ],
+        "image_footnote": [],
+        "bbox": [
+            240,
+            568,
+            752,
+            806
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "随即小车就会按照我们发布的导航点进行移动。",
+        "bbox": [
+            184,
+            841,
+            603,
+            859
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "中",
+        "bbox": [
+            28,
+            14,
+            90,
+            64
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "WHEELTEC",
+        "bbox": [
+            99,
+            20,
+            260,
+            38
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "INTELLIGENT TECHNOLOGY",
+        "bbox": [
+            100,
+            40,
+            243,
+            48
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "page_number",
+        "text": "第1页共2页",
+        "bbox": [
+            453,
+            921,
+            571,
+            935
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "3.注意事项",
+        "text_level": 1,
+        "bbox": [
+            147,
+            90,
+            299,
+            115
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "如果发布导航点之后小车没有生成路径，需要检查在【Panels】-->【Tool Projecties】-->【Publish Point】组件中的话题名是否为“/clicked_point”。",
+        "bbox": [
+            147,
+            131,
+            833,
+            179
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "4.功能讲解",
+        "text_level": 1,
+        "bbox": [
+            147,
+            198,
+            299,
+            222
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "多点导航功能涉及源码主要存放于工作空间下【nav2_waypoint_cycle】功能包中，ROS2 多点导航功能作为一个辅助节点可以单独启动或者添加在 launch.py 中使用。在小车环境中，启动节点一般添加在 wheeltec nav2.launch.py 文件中。",
+        "bbox": [
+            147,
+            239,
+            848,
+            313
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "code",
+        "sub_type": "code",
+        "code_caption": [],
+        "code_body": "waypoint_cycle = Node(\n    name=' waypoint_cycle',\n    package='nav2 Waypoint_cycle',\n    executable='nav2_Waypoint_cycle',\n)",
+        "guess_lang": "python",
+        "bbox": [
+            208,
+            319,
+            529,
+            407
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "ROS2 多点导航功能，主要是通过订阅上位机发布的【/clicked_point】话题，记录点击位置，并将其作为目标点发送到【/goal Pose】话题，小车的导航系统会自动进行导航到点的操作，通过订阅导航状态【/navigate_to Pose/_action/status】并判断是否执行完成，来确定是否继续发送下一个目标点。",
+        "bbox": [
+            147,
+            414,
+            850,
+            517
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/b0f2279472a420d04e4bb4abbdb32ea1c7dfaca7973918cb21210aed4e46f158.jpg",
+        "image_caption": [
+            "图3 ROS2多点导航功能对应的rqt_graph"
+        ],
+        "image_footnote": [],
+        "bbox": [
+            147,
+            527,
+            848,
+            828
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "header",
+        "text": "WHEELTEC INTELLIGENT TECHNOLOGY ",
+        "bbox": [
+            28,
+            14,
+            262,
+            65
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "page_number",
+        "text": "第2页共2页",
+        "bbox": [
+            453,
+            921,
+            571,
+            936
+        ],
+        "page_idx": 1
+    }
+]
